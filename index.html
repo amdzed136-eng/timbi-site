@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIMBI AI | Premium websites, branding & AI automation</title>
+    <meta name="description" content="TIMBI AI builds premium websites, brand identities and WhatsApp automation for ambitious businesses. Based in Istanbul, working in English, French and Turkish.">
+    <meta name="author" content="TIMBI AI">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="TIMBI AI | Websites people remember">
+    <meta property="og:description" content="Premium websites, brand identities and WhatsApp automation. Istanbul · EN / FR / TR.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://timbiai.com/">
+    <meta property="og:site_name" content="TIMBI AI">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="fr_FR">
+    <meta property="og:locale:alternate" content="tr_TR">
+    <meta property="og:image" content="https://timbiai.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="TIMBI AI: Websites people remember. Premium websites, brand identities and WhatsApp automation.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="TIMBI AI | Websites people remember">
+    <meta name="twitter:description" content="Premium websites, brand identities and WhatsApp automation. Istanbul · EN / FR / TR.">
+    <meta name="twitter:image" content="https://timbiai.com/og-image.png">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="theme-color" content="#07070a">
+    <link rel="canonical" href="https://timbiai.com/">
+    <link rel="alternate" hreflang="en" href="https://timbiai.com/">
+    <link rel="alternate" hreflang="tr" href="https://timbiai.com/tr/">
+    <link rel="alternate" hreflang="x-default" href="https://timbiai.com/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "TIMBI AI",
+      "url": "https://timbiai.com/",
+      "logo": "https://timbiai.com/apple-touch-icon.png",
+      "image": "https://timbiai.com/og-image.png",
+      "description": "Premium websites, brand identities and WhatsApp automation for ambitious businesses.",
+      "telephone": "+90 546 765 35 62",
+      "address": { "@type": "PostalAddress", "addressLocality": "Istanbul", "addressCountry": "TR" },
+      "areaServed": ["TR", "FR", "GN", "Worldwide"],
+      "availableLanguage": ["en", "fr", "tr"]
+    }
+    </script>
+</head>
+<body>
+    <a class="skip" href="#mainContent" data-i18n="skip">Skip to content</a>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- One fixed WebGL scene behind the whole page: sphere → flow → T -->
+    <canvas id="heroGL" class="gl" aria-hidden="true"></canvas>
+    <div class="gl-fallback" aria-hidden="true"></div>
+
+    <header class="navbar" id="navbar">
+        <a href="#home" class="logo" aria-label="TIMBI AI">
+            <span class="logo-mark">T</span>
+            <span class="logo-text">TIMBI AI</span>
+        </a>
+        <nav class="nav-links" id="navLinks">
+            <a href="#services" data-i18n="nav_services">Services</a>
+            <a href="#work"     data-i18n="nav_work">Work</a>
+            <a href="#pricing"  data-i18n="nav_pricing">Packages</a>
+            <a href="#contact"  class="nav-cta" data-i18n="nav_cta">Start a project</a>
+        </nav>
+        <div class="nav-right">
+            <div class="lang-switch" id="langSwitch">
+                <button class="lang-current" id="langToggle" aria-label="Language" aria-expanded="false">
+                    <span class="lang-flag" id="currentFlag">🇬🇧</span>
+                    <span class="lang-code" id="currentCode">EN</span>
+                </button>
+                <div class="lang-dropdown" id="langDropdown">
+                    <button class="lang-option" data-lang="en"><span>🇬🇧</span><span>English</span></button>
+                    <button class="lang-option" data-lang="fr"><span>🇫🇷</span><span>Français</span></button>
+                    <button class="lang-option" data-lang="tr"><span>🇹🇷</span><span>Türkçe</span></button>
+                </div>
+            </div>
+            <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="mainContent">
+
+        <!-- ══════════ HERO — sphere ══════════ -->
+        <section class="hero" id="home" data-gl="sphere">
+            <div class="wrap">
+                <div class="hero-content">
+                    <p class="eyebrow" data-i18n="hero_eyebrow">Websites · Branding · AI automation</p>
+                    <h1><span data-i18n="hero_h1a">Websites people</span> <span class="accent" data-i18n="hero_h1b">remember.</span></h1>
+                    <p class="lead" data-i18n="hero_text">Premium websites, brand identities and WhatsApp automation for ambitious businesses. Based in Istanbul, working in English, French and Turkish.</p>
+                    <div class="actions">
+                        <a href="#contact" class="btn btn-primary magnetic" data-i18n="hero_btn_primary">Get a concept in 48h</a>
+                        <a href="#work" class="text-link" data-i18n="hero_btn_secondary">See our work →</a>
+                    </div>
+                </div>
+            </div>
+            <p class="hero-hint" aria-hidden="true" data-i18n="hero_hint">Move · Tap the sphere</p>
+        </section>
+
+        <!-- ══════════ INDUSTRIES ══════════ -->
+        <div class="marquee" aria-label="Industries">
+            <div class="marquee-track">
+                <span data-i18n="logos_1">Medical clinics</span><span data-i18n="logos_2">Restaurants</span><span data-i18n="logos_3">Real estate</span><span data-i18n="logos_4">Beauty brands</span><span data-i18n="logos_5">Local services</span><span data-i18n="logos_6">E-commerce</span><span data-i18n="logos_7">Money transfer</span>
+                <span aria-hidden="true" data-i18n="logos_1">Medical clinics</span><span aria-hidden="true" data-i18n="logos_2">Restaurants</span><span aria-hidden="true" data-i18n="logos_3">Real estate</span><span aria-hidden="true" data-i18n="logos_4">Beauty brands</span><span aria-hidden="true" data-i18n="logos_5">Local services</span><span aria-hidden="true" data-i18n="logos_6">E-commerce</span><span aria-hidden="true" data-i18n="logos_7">Money transfer</span>
+            </div>
+        </div>
+
+        <!-- ══════════ SERVICES — flow ══════════ -->
+        <section class="section services" id="services" data-gl="flow">
+            <div class="wrap split">
+                <div class="split-space" aria-hidden="true"></div>
+                <div>
+                    <p class="eyebrow" data-i18n="svc_eyebrow">What we build</p>
+                    <h2 data-i18n="svc_h2">One studio for your whole online presence.</h2>
+                    <ol class="svc-list">
+                        <li class="svc reveal">
+                            <h3 data-i18n="svc_1_h3">Premium web design</h3>
+                            <p data-i18n="svc_1_p">Fast, polished websites that make visitors trust your business within seconds.</p>
+                            <div class="tags"><span data-i18n="svc_1_t1">Websites</span><span data-i18n="svc_1_t2">Landing pages</span><span data-i18n="svc_1_t3">Mobile-first</span></div>
+                        </li>
+                        <li class="svc reveal">
+                            <h3 data-i18n="svc_2_h3">AI automation</h3>
+                            <p data-i18n="svc_2_p">Automatic replies, lead capture and workflows that keep working for you 24 hours a day.</p>
+                            <div class="tags"><span>WhatsApp</span><span data-i18n="svc_2_t2">Lead capture</span><span data-i18n="svc_2_t3">Workflows</span></div>
+                        </li>
+                        <li class="svc reveal">
+                            <h3 data-i18n="svc_3_h3">Brand identity</h3>
+                            <p data-i18n="svc_3_p">Logo, colours, typography and a visual direction that make your brand look established from day one.</p>
+                            <div class="tags"><span data-i18n="svc_3_t1">Logo</span><span data-i18n="svc_3_t2">Colours</span><span data-i18n="svc_3_t3">Typography</span></div>
+                        </li>
+                        <li class="svc reveal">
+                            <h3 data-i18n="svc_4_h3">Digital growth</h3>
+                            <p data-i18n="svc_4_p">A structure built to convert, clear calls to action and SEO foundations so people find you.</p>
+                            <div class="tags"><span>SEO</span><span data-i18n="svc_4_t2">Conversion</span><span data-i18n="svc_4_t3">Calls to action</span></div>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════ PROCESS — flow ══════════ -->
+        <section class="section process" id="process" data-gl="flow">
+            <div class="wrap split">
+                <div class="split-space" aria-hidden="true"></div>
+                <div>
+                    <p class="eyebrow" data-i18n="proc_eyebrow">How it works</p>
+                    <h2 data-i18n="proc_h2">From a message to a live website.</h2>
+                    <div class="steps">
+                        <div class="step reveal"><b>1</b><div><h3 data-i18n="proc_1_h3">You message us</h3><p data-i18n="proc_1_p">One WhatsApp message is enough: your business, your goals, your budget.</p></div></div>
+                        <div class="step reveal"><b>2</b><div><h3 data-i18n="proc_2_h3">Concept in 48h</h3><p data-i18n="proc_2_p">We send you a first visual direction for your site within 48 hours.</p></div></div>
+                        <div class="step reveal"><b>3</b><div><h3 data-i18n="proc_3_h3">Launch</h3><p data-i18n="proc_3_p">We refine it together, then put your site online, ready for mobile.</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════ WORK — dim ══════════ -->
+        <section class="section work" id="work" data-gl="dim">
+            <div class="wrap">
+                <div class="head">
+                    <p class="eyebrow" data-i18n="work_eyebrow">Our work</p>
+                    <h2 data-i18n="work_h2">Real projects, live online.</h2>
+                </div>
+                <div class="work-grid">
+                    <a class="case reveal" href="https://thiase-site.vercel.app/" target="_blank" rel="noopener">
+                        <div class="case-preview">
+                            <div class="pv-bar"><span></span><span></span><span></span><em>thiase-site.vercel.app</em></div>
+                            <div class="th-nav"><strong>THIALLOU<b>SERVICES</b></strong><span>WhatsApp</span></div>
+                            <div class="th-hero">
+                                <small>Conakry · Guinée</small>
+                                <p class="th-h1">Recevez en Guinée.<br>Envoyez partout dans le monde.</p>
+                                <div class="th-cta"><span class="fill">WhatsApp</span><span>Appeler</span><span>Itinéraire</span></div>
+                            </div>
+                            <div class="th-networks"><span>Western Union</span><span>Ria</span><span>Orange Money</span><span>Wave</span><span>Paycard</span><span>+3</span></div>
+                        </div>
+                        <div class="case-info">
+                            <p class="live" data-i18n="proj_0_tag">Client project · Live</p>
+                            <h3>Thiallou Services</h3>
+                            <p data-i18n="proj_0_p">Website for a money transfer agency in Conakry, Guinea: 8 transfer networks, opening hours, map directions and one-tap WhatsApp and call buttons.</p>
+                            <span class="text-link" data-i18n="proj_0_link">View live site →</span>
+                        </div>
+                    </a>
+                    <a class="case reveal" href="https://lifestyle-concierge-sarah.vercel.app/" target="_blank" rel="noopener">
+                        <div class="case-preview sa-preview">
+                            <div class="pv-bar"><span></span><span></span><span></span><em>lifestyle-concierge-sarah.vercel.app</em></div>
+                            <div class="sa-nav"><strong>Lifestyle Concierge <i>by Sarah</i></strong><span>FR / EN</span></div>
+                            <div class="sa-hero">
+                                <small>Istanbul · 41°00′N 28°58′E</small>
+                                <p class="sa-h1">Istanbul,<br><em>à votre mesure.</em></p>
+                                <div class="sa-cta"><span class="fill">Écrire à Sarah</span><span>Services</span></div>
+                            </div>
+                            <div class="sa-services"><span>Villas</span><span>Yachts</span><span>Chauffeurs &amp; jets</span><span>Tables</span><span>Événements</span><span>+1</span></div>
+                        </div>
+                        <div class="case-info">
+                            <p class="live" data-i18n="proj_1_tag">Client project · Live</p>
+                            <h3>Lifestyle Concierge by Sarah</h3>
+                            <p data-i18n="proj_1_p">Bilingual French/English website for a luxury private concierge in Istanbul: animated 3D Istanbul scene, six premium services, signature experiences and a private request sent straight to WhatsApp.</p>
+                            <span class="text-link" data-i18n="proj_1_link">View live site →</span>
+                        </div>
+                    </a>
+                    <a class="case case-next reveal" href="#contact">
+                        <span class="next-mark" aria-hidden="true">+</span>
+                        <h3 data-i18n="next_h3">Your project next?</h3>
+                        <p data-i18n="next_p">Clinic, restaurant, agency or shop: tell us about your business and get a first concept in 48 hours.</p>
+                        <span class="text-link" data-i18n="next_link">Start a project →</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════ PACKAGES — dim ══════════ -->
+        <section class="section pricing" id="pricing" data-gl="dim">
+            <div class="wrap">
+                <div class="head">
+                    <p class="eyebrow" data-i18n="price_eyebrow">Packages</p>
+                    <h2 data-i18n="price_h2">Three starting points.</h2>
+                    <p class="lead" data-i18n="price_p">Every project starts with a conversation. Tell us your budget and we tailor the package.</p>
+                </div>
+                <div class="plans">
+                    <article class="plan reveal">
+                        <h3 data-i18n="plan_1_h3">Starter</h3>
+                        <p class="plan-kind" data-i18n="plan_1_price">Landing page</p>
+                        <ul>
+                            <li data-i18n="plan_1_1">1 premium page</li>
+                            <li data-i18n="plan_1_2">Responsive design</li>
+                            <li data-i18n="plan_1_3">Basic SEO setup</li>
+                            <li data-i18n="plan_1_4">WhatsApp button</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-ghost" data-plan="1" data-i18n="plan_btn">Choose</a>
+                    </article>
+                    <article class="plan plan-hot reveal">
+                        <p class="badge" data-i18n="plan_2_popular">Most popular</p>
+                        <h3 data-i18n="plan_2_h3">Premium</h3>
+                        <p class="plan-kind" data-i18n="plan_2_price">Website + brand</p>
+                        <ul>
+                            <li data-i18n="plan_2_1">Full multi-section website</li>
+                            <li data-i18n="plan_2_2">Premium visual identity</li>
+                            <li data-i18n="plan_2_3">Conversion copywriting</li>
+                            <li data-i18n="plan_2_4">Contact & social setup</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-primary" data-plan="2" data-i18n="plan_btn">Choose</a>
+                    </article>
+                    <article class="plan reveal">
+                        <h3 data-i18n="plan_3_h3">Elite AI</h3>
+                        <p class="plan-kind" data-i18n="plan_3_price">Full system</p>
+                        <ul>
+                            <li data-i18n="plan_3_1">Website + brand system</li>
+                            <li data-i18n="plan_3_2">AI automation workflow</li>
+                            <li data-i18n="plan_3_3">Lead capture strategy</li>
+                            <li data-i18n="plan_3_4">Growth-ready structure</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-ghost" data-plan="3" data-i18n="plan_btn">Choose</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════ CONTACT — logo ══════════ -->
+        <section class="section contact" id="contact" data-gl="logo">
+            <div class="wrap split split-rev">
+                <div>
+                    <p class="eyebrow" data-i18n="contact_eyebrow">Start your project</p>
+                    <h2 data-i18n="contact_h2">Tell us what you need.</h2>
+                    <p class="lead" data-i18n="contact_p">Fill in the form: WhatsApp opens with your message ready to send.</p>
+                    <form class="form" id="projectForm" novalidate>
+                        <label><span data-i18n="form_name_label">Your name</span>
+                            <input type="text" id="name" autocomplete="name" data-i18n-ph="form_name_ph" placeholder="Example: Amadou" required></label>
+                        <label><span data-i18n="form_biz_label">Business type</span>
+                            <input type="text" id="business" data-i18n-ph="form_biz_ph" placeholder="Restaurant, clinic, barber..." required></label>
+                        <label><span data-i18n="form_svc_label">Service needed</span>
+                            <select id="service" required>
+                                <option value="" data-i18n="form_svc_ph">Choose a service</option>
+                                <option data-i18n="form_svc_1">Premium website</option>
+                                <option data-i18n="form_svc_2">Brand identity</option>
+                                <option data-i18n="form_svc_3">AI automation</option>
+                                <option data-i18n="form_svc_4">Full digital system</option>
+                            </select></label>
+                        <label><span data-i18n="form_budget_label">Estimated budget</span>
+                            <select id="budget" required>
+                                <option value="" data-i18n="form_budget_ph">Choose a range</option>
+                                <option>$200 – $500</option>
+                                <option>$500 – $1,000</option>
+                                <option>$1,000+</option>
+                                <option data-i18n="form_budget_4">Not sure yet</option>
+                            </select></label>
+                        <label class="full"><span data-i18n="form_details_label">Project details (optional)</span>
+                            <textarea id="details" rows="3" data-i18n-ph="form_details_ph" placeholder="Tell us what you want to build..."></textarea></label>
+                        <button type="submit" class="btn btn-primary form-btn full" data-i18n="form_submit">Send via WhatsApp</button>
+                        <p class="form-feedback full" id="formFeedback" role="status" aria-live="polite"></p>
+                    </form>
+                    <p class="direct"><span data-i18n="contact_direct">Or write directly:</span> <a href="https://wa.me/905467653562" target="_blank" rel="noopener">+90 546 765 35 62</a></p>
+                </div>
+                <div class="split-space" aria-hidden="true"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap footer-in">
+            <a href="#home" class="logo"><span class="logo-mark">T</span><span class="logo-text">TIMBI AI</span></a>
+            <p data-i18n="footer_tagline">Websites · Branding · AI automation — Istanbul, Türkiye</p>
+            <p class="footer-tr" lang="tr"><a href="tr/" hreflang="tr">Web tasarım İstanbul</a> · <a href="tr/otel-web-sitesi/" hreflang="tr">Otel web sitesi</a> · <a href="tr/restoran-kafe-web-sitesi/" hreflang="tr">Restoran web sitesi</a> · <a href="tr/web-sitesi-fiyatlari/" hreflang="tr">Web sitesi fiyatları</a></p>
+            <p class="copy">© <span id="year">2026</span> TIMBI AI</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/905467653562?text=Hello%20TIMBI%20AI" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.43 9.43 0 1 1 7.99 4.42zm8.02-17.45A11.32 11.32 0 0 0 12.05.72 11.34 11.34 0 0 0 2.24 17.73L.63 23.6l6.01-1.58a11.33 11.33 0 0 0 5.41 1.38h.01A11.34 11.34 0 0 0 20.07 4.05z"/></svg>
+    </a>
+
+    <noscript><p class="noscript">WhatsApp: +90 546 765 35 62 · Istanbul, Türkiye</p></noscript>
+
+    <script src="i18n.js"></script>
+    <script src="script.js"></script>
+    <script src="hero-gl.js" defer></script>
+</body>
+</html>
