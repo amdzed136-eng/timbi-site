@@ -6,7 +6,7 @@
    ══════════════════════════════════════════════════ */
 
 {
-  const WA_NUMBER   = '905467653562';
+  const WA_NUMBER   = '905824136940';
   const navbar      = document.getElementById('navbar');
   const navLinks    = document.getElementById('navLinks');
   const menuToggle  = document.getElementById('menuToggle');
