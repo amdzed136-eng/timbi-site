@@ -2,32 +2,43 @@
 
 /* ══════════════════════════════════════════════════
    TIMBI AI — script.js
-   Requires: i18n.js loaded first
+   Requires: i18n.js loaded first (getTranslation, getCurrentLang, 'timbi:lang' event)
+   Everything here is progressive: without JS the WhatsApp links still open
+   the chat (no prefilled text) and all content is visible.
    ══════════════════════════════════════════════════ */
 
 {
-  const WA_NUMBER   = '905824136940';
-  const navbar      = document.getElementById('navbar');
-  const navLinks    = document.getElementById('navLinks');
-  const menuToggle  = document.getElementById('menuToggle');
-  const scrollBar   = document.getElementById('scrollProgress');
-  const projectForm = document.getElementById('projectForm');
-  const feedback    = document.getElementById('formFeedback');
-  const yearEl      = document.getElementById('year');
+  const WA_NUMBER = '905824136940';
+  /* Official Instagram profile URL. Empty = the icon stays hidden (no dead link). */
+  const INSTAGRAM_URL = 'https://www.instagram.com/timbi.ai/';
+  const PLANS = { starter: 'plan_starter', premium: 'plan_premium', whatsapp: 'plan_whatsapp' };
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const t = key => window.getTranslation(key);
+  const $ = id => document.getElementById(id);
 
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
+  const navbar = $('navbar');
+  const navLinks = $('navLinks');
+  const menuToggle = $('menuToggle');
+  const form = $('projectForm');
+  const feedback = $('formFeedback');
+  const planSelect = $('plan');
+  const planChosen = $('planChosen');
 
-  /* ─── Navbar state + progress bar ─── */
-  const onScroll = () => {
-    navbar?.classList.toggle('scrolled', window.scrollY > 40);
-    if (scrollBar) {
-      const total = document.documentElement.scrollHeight - window.innerHeight;
-      scrollBar.style.transform = `scaleX(${total > 0 ? window.scrollY / total : 0})`;
-    }
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  let selectedPlan = '';
+
+  const yearEl = $('year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  const igLink = $('instagramLink');
+  if (igLink && /^https:\/\/(www\.)?instagram\.com\/[\w.]+\/?$/.test(INSTAGRAM_URL)) {
+    igLink.href = INSTAGRAM_URL;
+    igLink.hidden = false;
+  }
+
+  /* ─── Navbar state ─── */
+  const onScrollNav = () => navbar?.classList.toggle('scrolled', window.scrollY > 24);
+  window.addEventListener('scroll', onScrollNav, { passive: true });
+  onScrollNav();
 
   /* ─── Mobile menu ─── */
   const closeMenu = () => {
@@ -40,93 +51,134 @@
     const open = navLinks.classList.toggle('active');
     menuToggle.classList.toggle('active', open);
     menuToggle.setAttribute('aria-expanded', String(open));
+    if (open) navLinks.querySelector('a')?.focus();
   });
   navLinks?.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
   document.addEventListener('click', e => { if (navbar && !navbar.contains(e.target)) closeMenu(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
-
-  /* ─── Reveal on scroll ─── */
-  const revealObs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
-
-  /* ─── Hero entrance ─── */
-  const heroKids = document.querySelectorAll('.hero-content > *');
-  if (!reduceMotion) {
-    heroKids.forEach((el, i) => {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(22px)';
-      el.style.transition = `opacity .8s ease ${120 + i * 90}ms, transform .8s cubic-bezier(.22,.61,.36,1) ${120 + i * 90}ms`;
-    });
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      heroKids.forEach(el => { el.style.opacity = '1'; el.style.transform = 'none'; });
-    }));
-  }
-
-  /* ─── Magnetic buttons ─── */
-  if (!reduceMotion && !window.matchMedia('(hover:none)').matches) {
-    document.querySelectorAll('.magnetic').forEach(btn => {
-      btn.addEventListener('mousemove', e => {
-        const r = btn.getBoundingClientRect();
-        btn.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px, ${(e.clientY - r.top - r.height / 2) * 0.18}px)`;
-      });
-      btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
-    });
-  }
-
-  /* ─── Smooth anchor scroll ─── */
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', e => {
-      const id = a.getAttribute('href');
-      const target = id.length > 1 && document.querySelector(id);
-      if (!target) return;
-      e.preventDefault();
-      target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-    });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && navLinks?.classList.contains('active')) { closeMenu(); menuToggle?.focus(); }
   });
 
-  /* ─── Package buttons pre-fill the form ─── */
-  document.querySelectorAll('[data-plan]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const plan = btn.closest('.plan')?.querySelector('h3')?.textContent || '';
-      const details = document.getElementById('details');
-      const line = (window.getTranslation('plan_prefill') || 'Package: {{plan}}').replace('{{plan}}', plan);
-      if (details && !details.value.includes(line)) details.value = line + (details.value ? '\n' + details.value : '');
-    });
-  });
+  /* ─── WhatsApp: prefilled message in the page language ─── */
+  const waUrl = text => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+  const planLabel = plan => (PLANS[plan] ? t(PLANS[plan]) : '');
 
-  /* ─── WhatsApp form ─── */
+  const quickMessage = () => selectedPlan
+    ? t('wa_quick_plan').replace('{{plan}}', planLabel(selectedPlan))
+    : t('wa_quick');
+
+  const refreshWhatsApp = () => {
+    const href = waUrl(quickMessage());
+    document.querySelectorAll('a[data-wa="quick"]').forEach(a => { a.href = href; });
+    if (planChosen) {
+      planChosen.hidden = !selectedPlan;
+      planChosen.textContent = selectedPlan ? t('plan_chosen').replace('{{plan}}', planLabel(selectedPlan)) : '';
+    }
+  };
+
+  /* ─── Package selection (offer card → contact) ─── */
+  const selectPlan = (plan, { updateUrl = true } = {}) => {
+    selectedPlan = PLANS[plan] ? plan : '';
+    if (planSelect) planSelect.value = selectedPlan;
+    document.querySelectorAll('[data-plan-card]').forEach(card => {
+      card.classList.toggle('is-picked', card.dataset.planCard === selectedPlan);
+    });
+    if (updateUrl && history.replaceState) {
+      const url = new URL(location.href);
+      if (selectedPlan) url.searchParams.set('plan', selectedPlan); else url.searchParams.delete('plan');
+      history.replaceState(null, '', url.pathname + url.search + url.hash);
+    }
+    refreshWhatsApp();
+  };
+
+  document.querySelectorAll('a[data-plan]').forEach(btn => {
+    btn.addEventListener('click', () => selectPlan(btn.dataset.plan));
+  });
+  planSelect?.addEventListener('change', () => selectPlan(planSelect.value));
+
+  document.addEventListener('timbi:lang', refreshWhatsApp);
+
+  const initialPlan = new URLSearchParams(location.search).get('plan');
+  selectPlan(initialPlan || '', { updateUrl: false });
+
+  /* ─── Detailed form → WhatsApp (secondary path) ───
+     Open beside the WhatsApp block on wide screens, collapsed on phones. */
+  const formPanel = $('formPanel');
+  if (formPanel && window.matchMedia('(min-width: 901px)').matches) formPanel.open = true;
+
   const say = (type, text) => {
     if (!feedback) return;
     feedback.textContent = text;
-    feedback.dataset.type = type;
+    feedback.classList.toggle('error', type === 'error');
   };
 
-  projectForm?.addEventListener('submit', e => {
+  form?.addEventListener('submit', e => {
     e.preventDefault();
-    const val = id => (document.getElementById(id)?.value || '').trim();
-    const sel = id => {
-      const s = document.getElementById(id);
+    const field = id => $(id);
+    const val = id => (field(id)?.value || '').trim();
+    const optText = id => {
+      const s = field(id);
       return s && s.value ? s.options[s.selectedIndex].textContent.trim() : '';
     };
-    const name = val('name'), business = val('business'), service = sel('service'), budget = sel('budget');
-    const details = val('details') || '—';
 
-    if (!name || !business || !service || !budget) {
-      say('error', window.getTranslation('form_error') || 'Please fill in your name, business, service and budget.');
-      projectForm.querySelector(':invalid')?.focus();
+    const missing = ['name', 'business'].filter(id => !val(id));
+    ['name', 'business'].forEach(id => field(id)?.setAttribute('aria-invalid', String(missing.includes(id))));
+    if (missing.length) {
+      say('error', t('form_error'));
+      field(missing[0])?.focus();
       return;
     }
 
-    const msg = (window.getTranslation('wa_message') || 'Hello TIMBI AI,\n\nName: {{name}}\nBusiness: {{business}}\nService: {{service}}\nBudget: {{budget}}\n\n{{details}}')
-      .replace('{{name}}', name).replace('{{business}}', business)
-      .replace('{{service}}', service).replace('{{budget}}', budget)
-      .replace('{{details}}', details);
+    const empty = t('wa_empty');
+    const msg = t('wa_message')
+      .replace('{{name}}', val('name'))
+      .replace('{{business}}', val('business'))
+      .replace('{{plan}}', optText('plan') || empty)
+      .replace('{{budget}}', optText('budget') || empty)
+      .replace('{{details}}', val('details') || empty);
 
-    say('ok', window.getTranslation('form_ok') || 'Opening WhatsApp…');
-    window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    say('ok', t('form_ok'));
+    window.open(waUrl(msg), '_blank', 'noopener');
   });
+
+  /* ─── Floating WhatsApp: hidden while the contact section is on screen ─── */
+  const waFloat = document.querySelector('.wa-float');
+  const contact = $('contact');
+  if (waFloat && contact && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      waFloat.classList.toggle('is-hidden', entry.isIntersecting);
+    }, { threshold: 0.25 }).observe(contact);
+  }
+
+  /* ─── Signature effect: scroll-linked depth on [data-light] compositions ───
+     Writes --p (0 when the block enters at the bottom, 1 when it leaves at the top).
+     CSS uses it for the phone offset and the copper light. Off for reduced motion. */
+  const stages = [...document.querySelectorAll('[data-light]')];
+  if (!reduceMotion && stages.length && 'IntersectionObserver' in window) {
+    const visible = new Set();
+    let ticking = false;
+
+    const update = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      visible.forEach(el => {
+        const r = el.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+        el.style.setProperty('--p', p.toFixed(3));
+      });
+    };
+    const request = () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    };
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) visible.add(entry.target); else visible.delete(entry.target);
+      });
+      request();
+    });
+    stages.forEach(el => io.observe(el));
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request, { passive: true });
+  }
 }
