@@ -34,4 +34,9 @@ summary{cursor:pointer;font-weight:700}details p{margin-top:10px}
 .final{text-align:center;padding:56px 0}.final p{margin:0 auto 22px}
 footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:14px;color:var(--muted)}
 footer .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:14px}footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+footer .legal{font-size:13px}
+.legal-doc{padding-bottom:56px}.legal-doc h1{font-size:clamp(28px,4.4vw,42px)}
+.legal-doc .updated{font-size:14px;margin-bottom:12px}
+.legal-doc h2{font-size:21px;margin:34px 0 10px}
+.legal-doc p{margin-bottom:10px}.legal-doc ul{padding-left:20px;color:var(--muted);max-width:780px}.legal-doc li{margin-bottom:6px}
 @media (max-width:640px){body{font-size:16px}.lead{font-size:17px}}
