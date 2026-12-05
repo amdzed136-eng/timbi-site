@@ -2,9 +2,9 @@
 
 /* ══════════════════════════════════════════════════
    TIMBI AI — script.js
-   Requires: i18n.js loaded first (getTranslation, getCurrentLang, 'timbi:lang' event)
-   Everything here is progressive: without JS the WhatsApp links still open
-   the chat (no prefilled text) and all content is visible.
+   Requires: i18n.js loaded first (getTranslation, 'timbi:lang' event)
+   Progressive: without JS every link works (WhatsApp opens without text),
+   projects show as a horizontal row and all content is visible.
    ══════════════════════════════════════════════════ */
 
 {
@@ -12,6 +12,8 @@
   /* Official Instagram profile URL. Empty = the icon stays hidden (no dead link). */
   const INSTAGRAM_URL = 'https://www.instagram.com/timbi.ai/';
   const PLANS = { starter: 'plan_starter', premium: 'plan_premium', whatsapp: 'plan_whatsapp' };
+  const AUTOPLAY_MS = 2000; /* 2 s between projects */
+  const SWIPE_PX = 40;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const t = key => window.getTranslation(key);
   const $ = id => document.getElementById(id);
@@ -22,8 +24,6 @@
   const form = $('projectForm');
   const feedback = $('formFeedback');
   const planSelect = $('plan');
-  const planChosen = $('planChosen');
-
   let selectedPlan = '';
 
   const yearEl = $('year');
@@ -35,8 +35,41 @@
     igLink.hidden = false;
   }
 
-  /* ─── Navbar state ─── */
-  const onScrollNav = () => navbar?.classList.toggle('scrolled', window.scrollY > 24);
+  /* ─── Grid light: a flame glow follows the mouse or the finger ─── */
+  const glow = $('gridGlow');
+  if (glow) {
+    let frame = 0;
+    let fadeTimer = 0;
+    const moveGlow = (x, y) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        glow.style.setProperty('--mx', `${x}px`);
+        glow.style.setProperty('--my', `${y}px`);
+        glow.classList.add('is-on');
+      });
+    };
+    const hideGlow = (delay = 0) => {
+      clearTimeout(fadeTimer);
+      fadeTimer = setTimeout(() => glow.classList.remove('is-on'), delay);
+    };
+    window.addEventListener('pointermove', e => {
+      if (e.pointerType === 'mouse') { clearTimeout(fadeTimer); moveGlow(e.clientX, e.clientY); }
+    }, { passive: true });
+    document.documentElement.addEventListener('mouseleave', () => hideGlow());
+    /* Touch: scrolling cancels pointer events, so touch events drive the glow */
+    const onTouch = e => {
+      const p = e.touches[0];
+      if (!p) return;
+      clearTimeout(fadeTimer);
+      moveGlow(p.clientX, p.clientY);
+    };
+    window.addEventListener('touchstart', onTouch, { passive: true });
+    window.addEventListener('touchmove', onTouch, { passive: true });
+    window.addEventListener('touchend', () => hideGlow(700), { passive: true });
+  }
+
+  /* ─── Navbar: floating pill after scrolling ─── */
+  const onScrollNav = () => navbar?.classList.toggle('scrolled', window.scrollY > 40);
   window.addEventListener('scroll', onScrollNav, { passive: true });
   onScrollNav();
 
@@ -62,21 +95,15 @@
   /* ─── WhatsApp: prefilled message in the page language ─── */
   const waUrl = text => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
   const planLabel = plan => (PLANS[plan] ? t(PLANS[plan]) : '');
-
   const quickMessage = () => selectedPlan
     ? t('wa_quick_plan').replace('{{plan}}', planLabel(selectedPlan))
     : t('wa_quick');
-
   const refreshWhatsApp = () => {
     const href = waUrl(quickMessage());
     document.querySelectorAll('a[data-wa="quick"]').forEach(a => { a.href = href; });
-    if (planChosen) {
-      planChosen.hidden = !selectedPlan;
-      planChosen.textContent = selectedPlan ? t('plan_chosen').replace('{{plan}}', planLabel(selectedPlan)) : '';
-    }
   };
 
-  /* ─── Package selection (offer card → contact) ─── */
+  /* ─── Package selection (card → form) ─── */
   const selectPlan = (plan, { updateUrl = true } = {}) => {
     selectedPlan = PLANS[plan] ? plan : '';
     if (planSelect) planSelect.value = selectedPlan;
@@ -90,95 +117,162 @@
     }
     refreshWhatsApp();
   };
-
   document.querySelectorAll('a[data-plan]').forEach(btn => {
     btn.addEventListener('click', () => selectPlan(btn.dataset.plan));
   });
   planSelect?.addEventListener('change', () => selectPlan(planSelect.value));
+  selectPlan(new URLSearchParams(location.search).get('plan') || '', { updateUrl: false });
 
-  document.addEventListener('timbi:lang', refreshWhatsApp);
-
-  const initialPlan = new URLSearchParams(location.search).get('plan');
-  selectPlan(initialPlan || '', { updateUrl: false });
-
-  /* ─── Detailed form → WhatsApp (secondary path) ───
-     Open beside the WhatsApp block on wide screens, collapsed on phones. */
-  const formPanel = $('formPanel');
-  if (formPanel && window.matchMedia('(min-width: 901px)').matches) formPanel.open = true;
-
+  /* ─── Form → WhatsApp message (nothing is sent by the site) ─── */
   const say = (type, text) => {
     if (!feedback) return;
     feedback.textContent = text;
     feedback.classList.toggle('error', type === 'error');
   };
-
   form?.addEventListener('submit', e => {
     e.preventDefault();
-    const field = id => $(id);
-    const val = id => (field(id)?.value || '').trim();
+    const val = id => ($(id)?.value || '').trim();
     const optText = id => {
-      const s = field(id);
+      const s = $(id);
       return s && s.value ? s.options[s.selectedIndex].textContent.trim() : '';
     };
-
-    const missing = ['name', 'business'].filter(id => !val(id));
-    ['name', 'business'].forEach(id => field(id)?.setAttribute('aria-invalid', String(missing.includes(id))));
+    const required = ['name', 'business'];
+    const missing = required.filter(id => !val(id));
+    required.forEach(id => $(id)?.setAttribute('aria-invalid', String(missing.includes(id))));
     if (missing.length) {
       say('error', t('form_error'));
-      field(missing[0])?.focus();
+      $(missing[0])?.focus();
       return;
     }
-
     const empty = t('wa_empty');
+    const services = [...form.querySelectorAll('input[name="services"]:checked')]
+      .map(c => c.nextElementSibling.textContent.trim())
+      .join(', ');
     const msg = t('wa_message')
       .replace('{{name}}', val('name'))
       .replace('{{business}}', val('business'))
+      .replace('{{sector}}', optText('sector') || empty)
+      .replace('{{services}}', services || empty)
       .replace('{{plan}}', optText('plan') || empty)
       .replace('{{budget}}', optText('budget') || empty)
       .replace('{{details}}', val('details') || empty);
-
     say('ok', t('form_ok'));
     window.open(waUrl(msg), '_blank', 'noopener');
   });
 
-  /* ─── Floating WhatsApp: hidden while the contact section is on screen ─── */
-  const waFloat = document.querySelector('.wa-float');
-  const contact = $('contact');
-  if (waFloat && contact && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      waFloat.classList.toggle('is-hidden', entry.isIntersecting);
-    }, { threshold: 0.25 }).observe(contact);
-  }
-
-  /* ─── Signature effect: scroll-linked depth on [data-light] compositions ───
-     Writes --p (0 when the block enters at the bottom, 1 when it leaves at the top).
-     CSS uses it for the phone offset and the copper light. Off for reduced motion. */
-  const stages = [...document.querySelectorAll('[data-light]')];
-  if (!reduceMotion && stages.length && 'IntersectionObserver' in window) {
-    const visible = new Set();
-    let ticking = false;
-
-    const update = () => {
-      ticking = false;
-      const vh = window.innerHeight;
-      visible.forEach(el => {
-        const r = el.getBoundingClientRect();
-        const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
-        el.style.setProperty('--p', p.toFixed(3));
-      });
-    };
-    const request = () => {
-      if (!ticking) { ticking = true; requestAnimationFrame(update); }
-    };
-
+  /* ─── Mobile WhatsApp pill: hidden while the form or the footer is on screen ─── */
+  const pill = document.querySelector('.m-cta');
+  if (pill && 'IntersectionObserver' in window) {
+    const onScreen = new Set();
     const io = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) visible.add(entry.target); else visible.delete(entry.target);
-      });
-      request();
-    });
-    stages.forEach(el => io.observe(el));
-    window.addEventListener('scroll', request, { passive: true });
-    window.addEventListener('resize', request, { passive: true });
+      entries.forEach(en => (en.isIntersecting ? onScreen.add(en.target) : onScreen.delete(en.target)));
+      pill.classList.toggle('is-hidden', onScreen.size > 0);
+    }, { threshold: 0.15 });
+    [$('contact'), document.querySelector('.footer')].forEach(el => el && io.observe(el));
   }
+
+  /* ─── Project carousel (signature) ─── */
+  const carousel = $('carousel');
+  const track = $('track');
+  const slides = track ? [...track.querySelectorAll('.slide')] : [];
+  if (carousel && slides.length > 1) {
+    const dotsBox = $('carDots');
+    const pauseBtn = $('carPause');
+    const n = slides.length;
+    let index = 0;
+    let timer = null;
+    let userPaused = reduceMotion;
+    let inView = false;
+
+    const dots = slides.map((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.addEventListener('click', () => { go(i); restart(); });
+      dotsBox.appendChild(b);
+      return b;
+    });
+
+    const offset = i => {
+      let d = (i - index) % n;
+      if (d > n / 2) d -= n;
+      if (d < -n / 2) d += n;
+      return d;
+    };
+
+    const measure = () => {
+      const active = slides[index];
+      if (active) carousel.style.setProperty('--track-h', `${active.offsetHeight}px`);
+    };
+
+    const render = () => {
+      slides.forEach((s, i) => {
+        const d = offset(i);
+        const active = d === 0;
+        s.dataset.pos = Math.abs(d) <= 1 ? String(d) : 'x';
+        s.setAttribute('aria-hidden', String(!active));
+        s.querySelectorAll('a').forEach(a => { a.tabIndex = active ? 0 : -1; });
+      });
+      dots.forEach((d, i) => d.setAttribute('aria-current', String(i === index)));
+      measure();
+    };
+
+    const go = i => { index = (i + n) % n; render(); };
+    const next = () => go(index + 1);
+    const prev = () => go(index - 1);
+
+    const stop = () => { clearInterval(timer); timer = null; };
+    const restart = () => {
+      stop();
+      if (!userPaused && inView && !document.hidden) timer = setInterval(next, AUTOPLAY_MS);
+    };
+
+    const labels = () => {
+      dots.forEach((d, i) => d.setAttribute('aria-label', t('car_go').replace('{{n}}', String(i + 1))));
+      pauseBtn.setAttribute('aria-label', t(userPaused ? 'car_play' : 'car_pause'));
+      pauseBtn.setAttribute('aria-pressed', String(userPaused));
+    };
+
+    /* A click on a side card brings it to the centre instead of opening it */
+    slides.forEach((s, i) => {
+      s.addEventListener('click', e => {
+        if (offset(i) !== 0) { e.preventDefault(); go(i); restart(); }
+      });
+    });
+
+    $('carPrev').addEventListener('click', () => { prev(); restart(); });
+    $('carNext').addEventListener('click', () => { next(); restart(); });
+    pauseBtn.addEventListener('click', () => { userPaused = !userPaused; labels(); restart(); });
+
+    carousel.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { next(); restart(); }
+      if (e.key === 'ArrowLeft') { prev(); restart(); }
+    });
+    /* No pause on hover or focus: the play/pause button is the single control (it used to look broken) */
+
+    let startX = null;
+    track.addEventListener('pointerdown', e => { startX = e.clientX; }, { passive: true });
+    track.addEventListener('pointerup', e => {
+      if (startX === null) return;
+      const dx = e.clientX - startX;
+      startX = null;
+      if (Math.abs(dx) > SWIPE_PX) { (dx < 0 ? next : prev)(); restart(); }
+    }, { passive: true });
+    track.addEventListener('pointercancel', () => { startX = null; }, { passive: true });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([en]) => { inView = en.isIntersecting; restart(); }, { threshold: 0.3 }).observe(carousel);
+    }
+    document.addEventListener('visibilitychange', restart);
+    window.addEventListener('resize', measure, { passive: true });
+    slides.forEach(s => s.querySelector('img')?.addEventListener('load', measure));
+    document.addEventListener('timbi:lang', () => { labels(); measure(); });
+
+    carousel.classList.add('is-on');
+    ['carPrev', 'carNext', 'carControls'].forEach(id => { $(id).hidden = false; });
+    labels();
+    render();
+  }
+
+  document.addEventListener('timbi:lang', refreshWhatsApp);
+  refreshWhatsApp();
 }
