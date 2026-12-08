@@ -7,8 +7,8 @@
     <meta name="description" content="TIMBI AI is a creative technology studio in Istanbul. Websites, brand identities and AI automation, crafted as extraordinary digital experiences. Work in English, French and Turkish.">
     <meta name="author" content="TIMBI AI">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="TIMBI AI | You imagine it. We make it happen.">
-    <meta property="og:description" content="Your vision, transformed into extraordinary digital experiences. Creative technology studio in Istanbul.">
+    <meta property="og:title" content="TIMBI AI | You imagine it. We make it happen. · Creative studio in Istanbul">
+    <meta property="og:description" content="TIMBI AI is a creative technology studio in Istanbul. Websites, brand identities and AI automation, crafted as extraordinary digital experiences. Work in English, French and Turkish.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://timbiai.com/">
     <meta property="og:site_name" content="TIMBI AI">
@@ -20,8 +20,8 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="TIMBI AI: You imagine it. We make it happen.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="TIMBI AI | You imagine it. We make it happen.">
-    <meta name="twitter:description" content="Your vision, transformed into extraordinary digital experiences.">
+    <meta name="twitter:title" content="TIMBI AI | You imagine it. We make it happen. · Creative studio in Istanbul">
+    <meta name="twitter:description" content="TIMBI AI is a creative technology studio in Istanbul. Websites, brand identities and AI automation, crafted as extraordinary digital experiences. Work in English, French and Turkish.">
     <meta name="twitter:image" content="https://timbiai.com/og-image.png">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -34,9 +34,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-    <link rel="preload" href="images/hero-t.webp" as="image" type="image/webp" fetchpriority="high">
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/sections.css">
+    <link rel="preload" href="/images/hero-t.webp" as="image" type="image/webp" fetchpriority="high">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/sections.css">
+    <link rel="stylesheet" href="/css/showroom.css">
     <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__timbiReady)document.documentElement.classList.remove('js');},3000);</script>
     <script type="application/ld+json">
     {
@@ -74,16 +75,16 @@
 
     <header class="navbar" id="navbar">
         <div class="nav-in">
-            <a href="#home" class="logo">
+            <a href="/" class="logo">
                 <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#t-mark"/></svg>
                 <span class="logo-text">TIMBI <span>AI</span></span>
             </a>
             <nav class="nav-links" id="navLinks" aria-label="Main">
-                <a href="#services" data-i18n="nav_services">Services</a>
-                <a href="#work" data-i18n="nav_work">Work</a>
-                <a href="#labs" data-i18n="nav_labs">Labs</a>
-                <a href="#packages" data-i18n="nav_packages">Packages</a>
-                <a href="#contact" class="nav-links-cta" data-i18n="nav_contact">Start a project</a>
+                <a href="/services/" data-nav="services" data-i18n="nav_services">Services</a>
+                <a href="/work/" data-nav="work" data-i18n="nav_work">Work</a>
+                <a href="/labs/" data-nav="labs" data-i18n="nav_labs">Labs</a>
+                <a href="/packages/" data-nav="packages" data-i18n="nav_packages">Packages</a>
+                <a href="/consultation/" data-nav="consultation" class="nav-links-cta" data-i18n="nav_contact">Start a project</a>
             </nav>
             <div class="nav-right">
                 <div class="lang-switch" id="langSwitch">
@@ -97,7 +98,7 @@
                         <button class="lang-option" data-lang="tr" lang="tr">Türkçe</button>
                     </div>
                 </div>
-                <a class="btn btn-gold btn-sm nav-cta magnetic" href="#contact"><span data-i18n="nav_contact">Start a project</span></a>
+                <a class="btn btn-gold btn-sm nav-cta magnetic" href="/consultation/"><span data-i18n="nav_contact">Start a project</span></a>
                 <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks" data-i18n-aria="menu_label" aria-label="Menu">
                     <span></span><span></span>
                 </button>
@@ -106,16 +107,14 @@
     </header>
 
     <main id="mainContent">
-
-        <!-- ══════════ 01 · HERO ══════════ -->
         <section class="hero" id="home" aria-labelledby="heroTitle">
             <div class="hero-stage" aria-hidden="true">
-                <img class="hero-poster" src="images/hero-t.webp" width="1200" height="1200" alt="" fetchpriority="high" decoding="async">
+                <img class="hero-poster" src="/images/hero-t.webp" width="1200" height="1200" alt="" fetchpriority="high" decoding="async">
                 <canvas class="hero-canvas" id="heroCanvas"></canvas>
                 <div class="hero-halo"></div>
             </div>
             <div class="wrap hero-in">
-                <p class="eyebrow hero-eyebrow reveal-up"><span class="dot"></span><span data-i18n="hero_eyebrow">Creative technology studio · Istanbul</span></p>
+                <p class="eyebrow hero-eyebrow reveal-up"><span class="dot"></span><span data-i18n="hero_eyebrow">Creative technology studio</span></p>
                 <h1 class="hero-title" id="heroTitle">
                     <span class="line"><span class="line-in" data-i18n="hero_h1a">You imagine it.</span></span>
                     <span class="line"><span class="line-in gold-text" data-i18n="hero_h1b">We make it happen.</span></span>
@@ -123,8 +122,8 @@
                 <div class="hero-foot">
                     <p class="hero-sub reveal-up" data-i18n="hero_sub">Your vision, transformed into extraordinary digital experiences.</p>
                     <div class="cta-row reveal-up">
-                        <a class="btn btn-gold btn-lg magnetic" href="#contact"><span data-i18n="hero_cta">Start Your Project</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                        <a class="btn btn-line btn-lg magnetic" href="#work"><span data-i18n="hero_cta2">Explore Our Work</span></a>
+                        <a class="btn btn-gold btn-lg magnetic" href="/consultation/"><span data-i18n="hero_cta">Start Your Project</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <a class="btn btn-line btn-lg magnetic" href="/work/"><span data-i18n="hero_cta2">Explore Our Work</span></a>
                     </div>
                 </div>
                 <ul class="hero-meta reveal-up">
@@ -133,504 +132,71 @@
                     <li><span class="k" data-i18n="meta_k3">Websites</span><span data-i18n="trust_3">From $200</span></li>
                 </ul>
             </div>
-            <a class="scroll-cue" href="#services" data-i18n-aria="scroll_cue" aria-label="Scroll to services"><span></span></a>
+            <a class="scroll-cue" href="#explore" data-i18n-aria="scroll_cue" aria-label="Explore our world"><span></span></a>
         </section>
 
-        <!-- ══════════ 02 · SERVICES ══════════ -->
-        <section class="section services" id="services" aria-labelledby="svcTitle">
+        <!-- ══════════ THE SHOWROOM: five worlds, each one its own page ══════════ -->
+        <section class="section showroom" id="explore" aria-labelledby="exploreTitle">
+            <svg class="watermark" viewBox="0 0 100 100" aria-hidden="true"><use href="#t-mark"/></svg>
             <div class="wrap">
-                <header class="section-head split">
-                    <p class="eyebrow"><span class="num">01</span><span data-i18n="svc_eyebrow">What we make</span></p>
-                    <h2 id="svcTitle" class="h2 reveal-lines" data-i18n="svc_h2">Five crafts. One standard.</h2>
-                    <p class="lede reveal-up" data-i18n="svc_p">Each service is shown, not described. Watch what it does for a business.</p>
+                <header class="section-head">
+                    <p class="eyebrow"><span class="dot"></span><span data-i18n="cat_eyebrow">Explore our world</span></p>
+                    <h2 id="exploreTitle" class="h2 reveal-lines" data-i18n="cat_h2">Five worlds. Choose where to begin.</h2>
                 </header>
-
-                <ol class="svc-list">
-                    <!-- Web -->
-                    <li class="svc" data-svc="web">
-                        <div class="svc-text">
-                            <p class="svc-n">01</p>
-                            <h3 class="svc-t" data-i18n="s1_t">Web Development</h3>
-                            <p class="svc-p" data-i18n="s1_p">A website that makes people trust you before they ever call.</p>
-                            <ul class="svc-b">
-                                <li data-i18n="s1_b1">Designed to turn visitors into enquiries</li>
-                                <li data-i18n="s1_b2">Fast on every phone, found on Google</li>
-                                <li data-i18n="s1_b3">First homepage concept in 48h</li>
-                            </ul>
-                        </div>
-                        <figure class="svc-demo demo-web" aria-hidden="true">
-                            <div class="dw-browser">
-                                <div class="dw-bar"><i></i><i></i><i></i><span>your-brand.com</span></div>
-                                <div class="dw-page">
-                                    <div class="dw-nav"><b></b><span></span><span></span><span></span></div>
-                                    <div class="dw-hero">
-                                        <div class="dw-copy"><span class="dw-h"></span><span class="dw-h dw-h2"></span><span class="dw-l"></span><span class="dw-btn"></span></div>
-                                        <div class="dw-img"></div>
-                                    </div>
-                                    <div class="dw-cards"><span></span><span></span><span></span></div>
-                                </div>
-                                <div class="dw-cursor"></div>
-                            </div>
-                            <figcaption class="demo-cap"><span data-i18n="s1_cap">Assembled in real time</span></figcaption>
-                        </figure>
+                <ul class="worlds">
+                    <li class="world world-1">
+                        <a class="world-link" href="/services/">
+                            <div class="world-media" style="view-transition-name: w-services"><img src="/media/showroom/what-we-make-poster.webp" width="1280" height="722" alt="" decoding="async" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true" data-src="/media/showroom/what-we-make"></video></div>
+                            <span class="world-n" aria-hidden="true">01</span>
+                            <h3 class="world-t" data-i18n="w1_t">What We Make</h3>
+                            <span class="world-go"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                        </a>
                     </li>
-                    <!-- Brand -->
-                    <li class="svc" data-svc="brand">
-                        <div class="svc-text">
-                            <p class="svc-n">02</p>
-                            <h3 class="svc-t" data-i18n="s2_t">Brand Identity</h3>
-                            <p class="svc-p" data-i18n="s2_p">A name people remember, a look they recognise from across the street.</p>
-                            <ul class="svc-b">
-                                <li data-i18n="s2_b1">Logo, colours and typography that belong only to you</li>
-                                <li data-i18n="s2_b2">One consistent image on signs, social media and your site</li>
-                                <li data-i18n="s2_b3">Delivered as a ready-to-use brand guide</li>
-                            </ul>
-                        </div>
-                        <figure class="svc-demo demo-brand" aria-hidden="true">
-                            <div class="db-board">
-                                <svg class="db-shapes" viewBox="0 0 200 200">
-                                    <circle class="db-c" cx="60" cy="70" r="26"/>
-                                    <rect class="db-s" x="118" y="44" width="48" height="48"/>
-                                    <polygon class="db-tri" points="100,120 128,168 72,168"/>
-                                    <g class="db-mono"><use href="#t-mark" x="50" y="40" width="100" height="100"/></g>
-                                </svg>
-                                <div class="db-type"><span class="db-aa">Aa</span><span class="db-font">Instrument Serif<br><small>Geist · 100–900</small></span></div>
-                                <div class="db-swatches"><i style="--c:#080808"></i><i style="--c:#C9A45C"></i><i style="--c:#E9D8AF"></i><i style="--c:#242424"></i><i style="--c:#F5F5F5"></i></div>
-                            </div>
-                            <figcaption class="demo-cap"><span data-i18n="s2_cap">From shapes to a signature</span></figcaption>
-                        </figure>
+                    <li class="world world-2">
+                        <a class="world-link" href="/work/">
+                            <div class="world-media" style="view-transition-name: w-work"><img src="/media/showroom/selected-work-poster.webp" width="1280" height="716" alt="" decoding="async" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true" data-src="/media/showroom/selected-work"></video></div>
+                            <span class="world-n" aria-hidden="true">02</span>
+                            <h3 class="world-t" data-i18n="w2_t">Selected Work</h3>
+                            <span class="world-go"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                        </a>
                     </li>
-                    <!-- AI automation -->
-                    <li class="svc" data-svc="ai">
-                        <div class="svc-text">
-                            <p class="svc-n">03</p>
-                            <h3 class="svc-t" data-i18n="s3_t">AI Automation</h3>
-                            <p class="svc-p" data-i18n="s3_p">Your customers get an answer in seconds, even while you sleep.</p>
-                            <ul class="svc-b">
-                                <li data-i18n="s3_b1">Common WhatsApp questions answered instantly</li>
-                                <li data-i18n="s3_b2">Every request collected and organised for you</li>
-                                <li data-i18n="s3_b3">A human takes over the moment it matters</li>
-                            </ul>
-                        </div>
-                        <figure class="svc-demo demo-ai" aria-hidden="true">
-                            <svg class="da-net" viewBox="0 0 400 300">
-                                <path class="da-path" d="M70 150 C130 150 150 150 200 150"/>
-                                <path class="da-path" d="M200 150 C250 150 260 70 330 70"/>
-                                <path class="da-path" d="M200 150 C250 150 260 150 330 150"/>
-                                <path class="da-path" d="M200 150 C250 150 260 230 330 230"/>
-                                <circle class="da-pulse p1" r="4"/><circle class="da-pulse p2" r="4"/><circle class="da-pulse p3" r="4"/><circle class="da-pulse p4" r="4"/>
-                                <g class="da-node" transform="translate(70 150)"><circle r="26"/><text y="5" data-i18n="s3_n1">Client</text></g>
-                                <g class="da-node da-core" transform="translate(200 150)"><circle r="38"/><text y="6">AI</text></g>
-                                <g class="da-node" transform="translate(330 70)"><circle r="24"/><text y="5" data-i18n="s3_n2">Reply</text></g>
-                                <g class="da-node" transform="translate(330 150)"><circle r="24"/><text y="5" data-i18n="s3_n3">Booking</text></g>
-                                <g class="da-node" transform="translate(330 230)"><circle r="24"/><text y="5" data-i18n="s3_n4">You</text></g>
-                            </svg>
-                            <div class="da-chat">
-                                <p class="da-in" data-i18n="s3_q">Are you open on Sunday?</p>
-                                <p class="da-out" data-i18n="s3_a">Yes, 10:00 to 17:00. Shall I book you a table?</p>
-                            </div>
-                            <figcaption class="demo-cap"><span data-i18n="s3_cap">Working while you sleep</span></figcaption>
-                        </figure>
+                    <li class="world world-3">
+                        <a class="world-link" href="/labs/">
+                            <div class="world-media" style="view-transition-name: w-labs"><img src="/media/showroom/timbi-labs-poster.webp" width="1280" height="716" alt="" decoding="async" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true" data-src="/media/showroom/timbi-labs"></video></div>
+                            <span class="world-n" aria-hidden="true">03</span>
+                            <h3 class="world-t" data-i18n="w3_t">TIMBI Labs</h3>
+                            <span class="world-go"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                        </a>
                     </li>
-                    <!-- App -->
-                    <li class="svc" data-svc="app">
-                        <div class="svc-text">
-                            <p class="svc-n">04</p>
-                            <h3 class="svc-t" data-i18n="s4_t">App Development</h3>
-                            <p class="svc-p" data-i18n="s4_p">Your business in your customers' pocket, one tap away.</p>
-                            <ul class="svc-b">
-                                <li data-i18n="s4_b1">Bookings, orders and loyalty in one place</li>
-                                <li data-i18n="s4_b2">Feels native on iPhone and Android</li>
-                                <li data-i18n="s4_b3">A prototype you can hold before we build</li>
-                            </ul>
-                        </div>
-                        <figure class="svc-demo demo-app" aria-hidden="true">
-                            <div class="dp-phone">
-                                <div class="dp-notch"></div>
-                                <div class="dp-screen">
-                                    <div class="dp-head"><span class="dp-hi" data-i18n="s4_hi">Good evening</span><span class="dp-av"></span></div>
-                                    <div class="dp-feed">
-                                        <div class="dp-card dp-card-hero"><span></span></div>
-                                        <div class="dp-row"><div class="dp-card"></div><div class="dp-card"></div></div>
-                                        <div class="dp-card dp-card-wide"></div>
-                                        <div class="dp-row"><div class="dp-card"></div><div class="dp-card"></div></div>
-                                    </div>
-                                    <div class="dp-sheet"><b></b><span class="dp-ok" data-i18n="s4_ok">Booked · 20:30</span></div>
-                                    <div class="dp-tabs"><i class="on"></i><i></i><i></i><i></i></div>
-                                    <span class="dp-tap"></span>
-                                </div>
-                            </div>
-                            <figcaption class="demo-cap"><span data-i18n="s4_cap">Tap, book, done</span></figcaption>
-                        </figure>
+                    <li class="world world-4">
+                        <a class="world-link" href="/packages/">
+                            <div class="world-media" style="view-transition-name: w-packages"><img src="/media/showroom/packages-poster.webp" width="1280" height="994" alt="" decoding="async" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true" data-src="/media/showroom/packages"></video></div>
+                            <span class="world-n" aria-hidden="true">04</span>
+                            <h3 class="world-t" data-i18n="w4_t">Packages</h3>
+                            <span class="world-go"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                        </a>
                     </li>
-                    <!-- E-commerce -->
-                    <li class="svc" data-svc="shop">
-                        <div class="svc-text">
-                            <p class="svc-n">05</p>
-                            <h3 class="svc-t" data-i18n="s5_t">E-commerce</h3>
-                            <p class="svc-p" data-i18n="s5_p">A shop that presents your products like a boutique and sells while you rest.</p>
-                            <ul class="svc-b">
-                                <li data-i18n="s5_b1">Products shown at their most desirable</li>
-                                <li data-i18n="s5_b2">A checkout with no friction, on mobile first</li>
-                                <li data-i18n="s5_b3">Orders and stock you can follow at a glance</li>
-                            </ul>
-                        </div>
-                        <figure class="svc-demo demo-shop" aria-hidden="true">
-                            <div class="ds-shop">
-                                <div class="ds-top"><b>MAISON</b><span class="ds-cart"><span class="ds-bag"></span><em>0</em><em>1</em></span></div>
-                                <div class="ds-product">
-                                    <div class="ds-visual"><span class="ds-bottle"></span><span class="ds-shine"></span></div>
-                                    <div class="ds-info">
-                                        <span class="ds-name">Ambre Nº 7</span>
-                                        <span class="ds-price">€ 128</span>
-                                        <span class="ds-add" data-i18n="s5_add">Add to bag</span>
-                                    </div>
-                                </div>
-                                <div class="ds-steps"><i></i><i></i><i></i><span class="ds-done" data-i18n="s5_done">Order confirmed</span></div>
-                            </div>
-                            <figcaption class="demo-cap"><span data-i18n="s5_cap">From desire to order</span></figcaption>
-                        </figure>
+                    <li class="world world-5">
+                        <a class="world-link" href="/consultation/">
+                            <div class="world-media" style="view-transition-name: w-consultation"><img src="/media/showroom/consultation-poster.webp" width="1280" height="716" alt="" decoding="async" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true" data-src="/media/showroom/consultation"></video></div>
+                            <span class="world-n" aria-hidden="true">05</span>
+                            <h3 class="world-t" data-i18n="w5_t">Private Consultation</h3>
+                            <span class="world-go"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                        </a>
                     </li>
-                </ol>
+                </ul>
             </div>
         </section>
 
-        <!-- ══════════ 03 · WORK — the exhibition ══════════ -->
-        <section class="section work" id="work" aria-labelledby="workTitle">
-            <div class="wrap">
-                <header class="section-head split">
-                    <p class="eyebrow"><span class="num">02</span><span data-i18n="work_eyebrow">Selected work</span></p>
-                    <h2 id="workTitle" class="h2 reveal-lines" data-i18n="work_h2">An exhibition of live sites.</h2>
-                    <p class="lede reveal-up" data-i18n="work_p">Real clients, online today. Scroll through the actual websites, then open them yourself.</p>
-                </header>
-            </div>
-
-            <article class="exhibit" data-project="thiallou" style="--p-bg:#0d1526;--p-accent:#f97316;--p-accent-2:#7cc4ff">
-                <div class="exhibit-sticky">
-                    <div class="wrap exhibit-grid">
-                        <div class="exhibit-text">
-                            <p class="exhibit-idx">01 / 02</p>
-                            <p class="exhibit-tag" data-i18n="c1_tag">Money transfer · Conakry</p>
-                            <h3 class="exhibit-name">Thiallou Services</h3>
-                            <p class="exhibit-p" data-i18n="c1_p">An approved money transfer agency in Conakry needed to look as trustworthy online as it is at the counter. We gave it a site that answers every question before the customer walks in.</p>
-                            <ul class="exhibit-facts">
-                                <li data-i18n="c1_f1">Eight transfer networks presented on one page</li>
-                                <li data-i18n="c1_f2">Live open / closed status from the agency's hours</li>
-                                <li data-i18n="c1_f3">One tap to WhatsApp, call or directions</li>
-                                <li data-i18n="c1_f4">Animated globe showing money in and out of Guinea</li>
-                            </ul>
-                            <a class="btn btn-line magnetic" href="https://thiase-site.vercel.app/" target="_blank" rel="noopener"><span data-i18n="view_site">Visit the live site</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-                        </div>
-                        <div class="exhibit-devices">
-                            <div class="dev dev-desktop">
-                                <div class="dev-bar"><i></i><i></i><i></i><span>thiase-site.vercel.app</span></div>
-                                <div class="dev-view"><img class="dev-scroll" src="images/projects/thiallou-desktop-full.webp" width="1440" height="1874" loading="lazy" decoding="async" data-i18n-alt="c1_alt" alt="Thiallou Services: money transfer agency website, Conakry"></div>
-                            </div>
-                            <div class="dev dev-phone">
-                                <div class="dev-view"><img class="dev-scroll" src="images/projects/thiallou-mobile-full.webp" width="390" height="2876" loading="lazy" decoding="async" alt=""></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-            <article class="exhibit" data-project="sarah" style="--p-bg:#0b1428;--p-accent:#e7c7b3;--p-accent-2:#d9b98a">
-                <div class="exhibit-sticky">
-                    <div class="wrap exhibit-grid">
-                        <div class="exhibit-text">
-                            <p class="exhibit-idx">02 / 02</p>
-                            <p class="exhibit-tag" data-i18n="c2_tag">Private concierge · Istanbul</p>
-                            <h3 class="exhibit-name exhibit-name-serif">Lifestyle Concierge <em>by Sarah</em></h3>
-                            <p class="exhibit-p" data-i18n="c2_p">A private concierge for villas, yachts, tables and transfers in Istanbul. The site had to feel as discreet and refined as the service itself.</p>
-                            <ul class="exhibit-facts">
-                                <li data-i18n="c2_f1">Istanbul skyline drawn in living particles</li>
-                                <li data-i18n="c2_f2">Bilingual, French and English</li>
-                                <li data-i18n="c2_f3">Live Istanbul time and instant WhatsApp contact</li>
-                                <li data-i18n="c2_f4">Editorial serif typography with a rose-gold accent</li>
-                            </ul>
-                            <a class="btn btn-line magnetic" href="https://lifestyle-concierge-sarah.vercel.app/" target="_blank" rel="noopener"><span data-i18n="view_site">Visit the live site</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-                        </div>
-                        <div class="exhibit-devices">
-                            <div class="dev dev-desktop">
-                                <div class="dev-bar"><i></i><i></i><i></i><span>lifestyle-concierge-sarah.vercel.app</span></div>
-                                <div class="dev-view"><img class="dev-scroll" src="images/projects/sarah-desktop-full.webp" width="1440" height="7200" loading="lazy" decoding="async" data-i18n-alt="c2_alt" alt="Lifestyle Concierge by Sarah: private concierge website, Istanbul"></div>
-                            </div>
-                            <div class="dev dev-phone">
-                                <div class="dev-view"><img class="dev-scroll" src="images/projects/sarah-mobile-full.webp" width="390" height="7552" loading="lazy" decoding="async" alt=""></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-            <div class="wrap">
-                <a class="next-slot" href="#contact">
-                    <span class="next-k" data-i18n="c3_tag">Your project</span>
-                    <span class="next-t" data-i18n="c3_title">Your site could be the next piece in this exhibition.</span>
-                    <span class="next-go"><span data-i18n="c3_cta">Start the conversation</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-                </a>
-            </div>
-        </section>
-
-        <!-- ══════════ 04 · TIMBI LABS ══════════ -->
-        <section class="section labs" id="labs" aria-labelledby="labsTitle">
-            <div class="wrap">
-                <header class="section-head split">
-                    <p class="eyebrow"><span class="num">03</span>TIMBI LABS</p>
-                    <h2 id="labsTitle" class="h2 reveal-lines" data-i18n="labs_h2">Where imagination meets technology.</h2>
-                    <p class="lede reveal-up" data-i18n="labs_p">Our research playground. Every experiment below runs live in your browser. Touch them, they are real.</p>
-                </header>
-
-                <div class="labs-grid">
-                    <article class="lab lab-gold" id="labGold">
-                        <div class="lab-stage"><canvas id="goldCanvas" role="img" aria-label="Interactive liquid gold surface" data-i18n-aria="lab1_aria"></canvas></div>
-                        <div class="lab-meta">
-                            <p class="lab-k"><span class="lab-badge" data-i18n="lab_live">Live · WebGL</span>EXP-01</p>
-                            <h3 class="lab-t" data-i18n="lab1_t">Liquid Gold</h3>
-                            <p class="lab-p" data-i18n="lab1_p">A real-time shader that reacts to your cursor or finger. For brands that want a backdrop no one else has.</p>
-                        </div>
-                    </article>
-
-                    <article class="lab lab-type" id="labType">
-                        <div class="lab-stage">
-                            <p class="kinetic" id="kinetic" aria-label="Imagine">IMAGINE</p>
-                        </div>
-                        <div class="lab-meta">
-                            <p class="lab-k"><span class="lab-badge" data-i18n="lab_live_type">Live · Variable type</span>EXP-02</p>
-                            <h3 class="lab-t" data-i18n="lab2_t">Kinetic Type</h3>
-                            <p class="lab-p" data-i18n="lab2_p">Letters that breathe as you approach. Typography as an interface, for headlines people remember.</p>
-                        </div>
-                    </article>
-
-                    <article class="lab lab-brand" id="labBrand">
-                        <div class="lab-stage">
-                            <form class="bs-form" id="bsForm" autocomplete="off">
-                                <label class="bs-label" for="bsName" data-i18n="lab3_label">Your business name</label>
-                                <input class="bs-input" id="bsName" maxlength="28" value="Maison Lumière" spellcheck="false">
-                            </form>
-                            <div class="bs-out" id="bsOut" aria-live="polite">
-                                <div class="bs-mono" id="bsMono"></div>
-                                <div class="bs-side">
-                                    <p class="bs-word" id="bsWord"></p>
-                                    <div class="bs-pal" id="bsPal"></div>
-                                    <p class="bs-pair" id="bsPair"></p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="lab-meta">
-                            <p class="lab-k"><span class="lab-badge lab-badge-proto" data-i18n="lab_proto_rule">Prototype · rule-based, no AI</span>EXP-03</p>
-                            <h3 class="lab-t" data-i18n="lab3_t">Brand Sketch</h3>
-                            <p class="lab-p" data-i18n="lab3_p">Type a name and see a first direction appear: monogram, palette, type pairing. Nothing leaves your browser.</p>
-                        </div>
-                    </article>
-
-                    <article class="lab lab-chat" id="labChat">
-                        <div class="lab-stage">
-                            <div class="wc" id="wc">
-                                <div class="wc-head"><span class="wc-av">C</span><span><b data-i18n="lab4_biz">Café Lumière</b><small data-i18n="lab4_status">replies instantly</small></span></div>
-                                <div class="wc-log" id="wcLog" aria-live="polite"></div>
-                                <div class="wc-quick" id="wcQuick">
-                                    <button type="button" data-q="hours" data-i18n="lab4_q1">Opening hours?</button>
-                                    <button type="button" data-q="book" data-i18n="lab4_q2">Book a table</button>
-                                    <button type="button" data-q="human" data-i18n="lab4_q3">Talk to someone</button>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="lab-meta">
-                            <p class="lab-k"><span class="lab-badge lab-badge-proto" data-i18n="lab_proto_script">Prototype · scripted demo</span>EXP-04</p>
-                            <h3 class="lab-t" data-i18n="lab4_t">WhatsApp Concierge</h3>
-                            <p class="lab-p" data-i18n="lab4_p">How our WhatsApp follow-up feels for your customers: instant answers, then a human when it matters.</p>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- ══════════ PACKAGES ══════════ -->
-        <section class="section packages" id="packages" aria-labelledby="pkgTitle">
-            <div class="wrap">
-                <header class="section-head split">
-                    <p class="eyebrow"><span class="num">04</span><span data-i18n="price_eyebrow">Packages</span></p>
-                    <h2 id="pkgTitle" class="h2 reveal-lines" data-i18n="price_h2">Three packages. Nothing hidden.</h2>
-                    <p class="lede reveal-up" data-i18n="price_p">Each one has a fixed scope. Anything beyond it is quoted in writing first.</p>
-                </header>
-                <div class="plans">
-                    <article class="plan" data-plan-card="starter">
-                        <p class="plan-n">I</p>
-                        <h3 data-i18n="plan_starter">Starter</h3>
-                        <p class="plan-kind" data-i18n="plan_1_kind">One-page site</p>
-                        <p class="plan-price" data-i18n="plan_1_price">From $200</p>
-                        <ul>
-                            <li data-i18n="plan_1_i1">One premium landing page</li>
-                            <li data-i18n="plan_1_i2">Mobile-first design</li>
-                            <li data-i18n="plan_1_i3">Basic SEO setup</li>
-                            <li data-i18n="plan_1_i4">WhatsApp button</li>
-                        </ul>
-                        <p class="plan-quote"><span data-i18n="plan_quote">On quote:</span> <span data-i18n="plan_1_q">extra pages, translations.</span></p>
-                        <a href="#contact" class="plan-cta" data-plan="starter"><span data-i18n="plan_cta">Choose this package</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                    </article>
-                    <article class="plan plan-hot" data-plan-card="premium">
-                        <p class="plan-n">II</p>
-                        <p class="badge" data-i18n="plan_badge">Recommended</p>
-                        <h3 data-i18n="plan_premium">Premium</h3>
-                        <p class="plan-kind" data-i18n="plan_2_kind">Full website and brand</p>
-                        <p class="plan-price" data-i18n="plan_2_price">Fixed price in your written quote</p>
-                        <ul>
-                            <li data-i18n="plan_2_i1">Multi-section website</li>
-                            <li data-i18n="plan_2_i2">Logo and visual identity</li>
-                            <li data-i18n="plan_2_i3">Conversion-focused copywriting</li>
-                            <li data-i18n="plan_2_i4">Contact and social media setup</li>
-                        </ul>
-                        <p class="plan-quote"><span data-i18n="plan_quote">On quote:</span> <span data-i18n="plan_2_q">extra languages, photo shoots, booking systems.</span></p>
-                        <a href="#contact" class="plan-cta" data-plan="premium"><span data-i18n="plan_cta">Choose this package</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                    </article>
-                    <article class="plan" data-plan-card="whatsapp">
-                        <p class="plan-n">III</p>
-                        <h3 data-i18n="plan_whatsapp">Website + WhatsApp request follow-up</h3>
-                        <p class="plan-kind" data-i18n="plan_3_kind">Site, brand and request handling</p>
-                        <p class="plan-price" data-i18n="plan_3_price">Fixed price in your written quote</p>
-                        <ul>
-                            <li data-i18n="plan_3_i1">Everything in Premium</li>
-                            <li data-i18n="plan_3_i2">Automatic WhatsApp replies to common questions</li>
-                            <li data-i18n="plan_3_i3">Incoming requests collected and organised for you</li>
-                            <li data-i18n="plan_3_i4">Conversation handed to you when a human is needed</li>
-                        </ul>
-                        <p class="plan-quote"><span data-i18n="plan_quote">On quote:</span> <span data-i18n="plan_3_q">official WhatsApp Business API fees, third-party tools.</span></p>
-                        <a href="#contact" class="plan-cta" data-plan="whatsapp"><span data-i18n="plan_cta">Choose this package</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                    </article>
-                </div>
-                <p class="plans-note" data-i18n="price_note">Domain and hosting costs are listed separately in every quote.</p>
-            </div>
-        </section>
-
-        <!-- ══════════ 05 · PROJECT CONFIGURATOR ══════════ -->
-        <section class="section contact" id="contact" aria-labelledby="cfgTitle">
-            <div class="wrap">
-                <header class="section-head split">
-                    <p class="eyebrow"><span class="num">05</span><span data-i18n="cfg_eyebrow">Private consultation</span></p>
-                    <h2 id="cfgTitle" class="h2 reveal-lines" data-i18n="cfg_h2">Let's build something extraordinary.</h2>
-                    <p class="lede reveal-up" data-i18n="cfg_p">Six short steps. At the end you get a clear brief you can send us on WhatsApp or by email.</p>
-                </header>
-
-                <div class="cfg" id="cfg">
-                    <form class="cfg-form" id="cfgForm" novalidate>
-                        <ol class="cfg-rail" id="cfgRail" aria-hidden="true">
-                            <li data-i18n="cfg_r1">Type</li><li data-i18n="cfg_r2">Goals</li><li data-i18n="cfg_r3">Budget</li><li data-i18n="cfg_r4">Timeline</li><li data-i18n="cfg_r5">Contact</li><li data-i18n="cfg_r6">Summary</li>
-                        </ol>
-                        <p class="cfg-count" id="cfgCount" aria-live="polite"></p>
-
-                        <!-- Step 1 -->
-                        <fieldset class="cfg-step" data-step="1">
-                            <legend class="cfg-q" data-i18n="cfg_q1">What are we creating together?</legend>
-                            <div class="opts opts-type">
-                                <label class="opt"><input type="radio" name="type" value="website" required><span class="opt-i" aria-hidden="true">01</span><span data-i18n="t_website">Website</span></label>
-                                <label class="opt"><input type="radio" name="type" value="ecommerce"><span class="opt-i" aria-hidden="true">02</span><span data-i18n="t_ecommerce">E-commerce</span></label>
-                                <label class="opt"><input type="radio" name="type" value="app"><span class="opt-i" aria-hidden="true">03</span><span data-i18n="t_app">Mobile application</span></label>
-                                <label class="opt"><input type="radio" name="type" value="brand"><span class="opt-i" aria-hidden="true">04</span><span data-i18n="t_brand">Brand identity</span></label>
-                                <label class="opt"><input type="radio" name="type" value="ai"><span class="opt-i" aria-hidden="true">05</span><span data-i18n="t_ai">AI automation</span></label>
-                                <label class="opt"><input type="radio" name="type" value="other"><span class="opt-i" aria-hidden="true">06</span><span data-i18n="t_other">Other</span></label>
-                            </div>
-                            <label class="field field-other" hidden><span data-i18n="cfg_other_label">Tell us in a few words</span>
-                                <input type="text" name="typeOther" maxlength="120" data-i18n-ph="cfg_other_ph" placeholder="e.g. A booking platform for my clinic"></label>
-                        </fieldset>
-
-                        <!-- Step 2 -->
-                        <fieldset class="cfg-step" data-step="2" hidden>
-                            <legend class="cfg-q" data-i18n="cfg_q2">What should it achieve for your business?</legend>
-                            <p class="cfg-hint" data-i18n="cfg_multi">Choose one or more.</p>
-                            <div class="opts opts-chips">
-                                <label class="chip"><input type="checkbox" name="goals" value="clients"><span data-i18n="g_clients">Attract more clients</span></label>
-                                <label class="chip"><input type="checkbox" name="goals" value="premium"><span data-i18n="g_premium">Look more premium</span></label>
-                                <label class="chip"><input type="checkbox" name="goals" value="sell"><span data-i18n="g_sell">Sell online</span></label>
-                                <label class="chip"><input type="checkbox" name="goals" value="time"><span data-i18n="g_time">Save time with automation</span></label>
-                                <label class="chip"><input type="checkbox" name="goals" value="launch"><span data-i18n="g_launch">Launch a new brand</span></label>
-                                <label class="chip"><input type="checkbox" name="goals" value="google"><span data-i18n="g_google">Be found on Google</span></label>
-                            </div>
-                            <label class="field"><span><span data-i18n="cfg_details_label">Anything else we should know?</span> <small data-i18n="form_optional">optional</small></span>
-                                <textarea name="details" rows="3" maxlength="800" data-i18n-ph="cfg_details_ph" placeholder="Your business, your audience, sites you admire…"></textarea></label>
-                        </fieldset>
-
-                        <!-- Step 3 -->
-                        <fieldset class="cfg-step" data-step="3" hidden>
-                            <legend class="cfg-q" data-i18n="cfg_q3">Which budget feels right?</legend>
-                            <div class="opts opts-list">
-                                <label class="opt-row"><input type="radio" name="budget" value="b1" required><span data-i18n="form_budget_1">$200 – $500</span></label>
-                                <label class="opt-row"><input type="radio" name="budget" value="b2"><span data-i18n="form_budget_2">$500 – $1,000</span></label>
-                                <label class="opt-row"><input type="radio" name="budget" value="b3"><span data-i18n="form_budget_3">$1,000+</span></label>
-                                <label class="opt-row"><input type="radio" name="budget" value="b0"><span data-i18n="form_budget_0">Not defined yet</span></label>
-                            </div>
-                            <p class="cfg-hint" data-i18n="cfg_budget_note">Every project is confirmed with a fixed price in a written quote.</p>
-                        </fieldset>
-
-                        <!-- Step 4 -->
-                        <fieldset class="cfg-step" data-step="4" hidden>
-                            <legend class="cfg-q" data-i18n="cfg_q4">When would you like to launch?</legend>
-                            <div class="opts opts-list">
-                                <label class="opt-row"><input type="radio" name="timeline" value="asap" required><span data-i18n="tl_asap">As soon as possible</span></label>
-                                <label class="opt-row"><input type="radio" name="timeline" value="month"><span data-i18n="tl_month">Within a month</span></label>
-                                <label class="opt-row"><input type="radio" name="timeline" value="quarter"><span data-i18n="tl_quarter">In 2 to 3 months</span></label>
-                                <label class="opt-row"><input type="radio" name="timeline" value="flex"><span data-i18n="tl_flex">I'm flexible</span></label>
-                            </div>
-                        </fieldset>
-
-                        <!-- Step 5 -->
-                        <fieldset class="cfg-step" data-step="5" hidden>
-                            <legend class="cfg-q" data-i18n="cfg_q5">How can we reach you?</legend>
-                            <div class="fields">
-                                <label class="field"><span><span data-i18n="form_name_label">Name</span> <i aria-hidden="true">*</i></span>
-                                    <input type="text" name="name" autocomplete="name" required maxlength="80" data-i18n-ph="form_name_ph" placeholder="Your full name"></label>
-                                <label class="field"><span data-i18n="form_biz_label">Business name</span>
-                                    <input type="text" name="business" autocomplete="organization" maxlength="80" data-i18n-ph="form_biz_ph" placeholder="e.g. Café Lumière"></label>
-                                <label class="field"><span data-i18n="form_email_label">Email</span>
-                                    <input type="email" name="email" autocomplete="email" maxlength="120" placeholder="you@business.com"></label>
-                                <label class="field"><span data-i18n="form_phone_label">WhatsApp / phone</span>
-                                    <input type="tel" name="phone" autocomplete="tel" maxlength="30" placeholder="+90 …"></label>
-                            </div>
-                            <p class="cfg-hint" data-i18n="cfg_contact_hint">Your name, plus an email or a phone number, is enough.</p>
-                        </fieldset>
-
-                        <!-- Step 6 -->
-                        <fieldset class="cfg-step" data-step="6" hidden>
-                            <legend class="cfg-q" data-i18n="cfg_q6">Your project, in one page.</legend>
-                            <div class="cfg-summary" id="cfgSummary"></div>
-                            <div class="cfg-send">
-                                <a class="btn btn-gold btn-lg" id="cfgWa" href="https://wa.me/905824136940" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="cfg_send_wa">Send on WhatsApp</span></a>
-                                <a class="btn btn-line btn-lg" id="cfgMail" href="mailto:contact@timbiai.com"><span data-i18n="cfg_send_mail">Send by email</span></a>
-                                <button type="button" class="btn-text" id="cfgCopy" data-i18n="cfg_copy">Copy the brief</button>
-                            </div>
-                            <p class="cfg-hint" data-i18n="form_note">Nothing is sent until you press send in WhatsApp or your email app.</p>
-                        </fieldset>
-
-                        <p class="cfg-error" id="cfgError" role="alert"></p>
-                        <div class="cfg-nav">
-                            <button type="button" class="btn-text" id="cfgBack" data-i18n="cfg_back" hidden>Back</button>
-                            <button type="submit" class="btn btn-gold" id="cfgNext"><span data-i18n="cfg_next">Continue</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-                        </div>
-                    </form>
-
-                    <aside class="cfg-brief" aria-labelledby="briefTitle">
-                        <p class="cfg-brief-k" id="briefTitle" data-i18n="cfg_brief">Your brief</p>
-                        <p class="cfg-brief-list empty" id="cfgBriefEmpty"></p>
-                        <dl class="cfg-brief-list" id="cfgBrief" hidden></dl>
-                        <div class="cfg-direct">
-                            <p data-i18n="cfg_direct">Prefer to talk now?</p>
-                            <a href="https://wa.me/905824136940" target="_blank" rel="noopener" data-wa="quick"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>+90 582 413 69 40</a>
-                            <a href="mailto:contact@timbiai.com"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>contact@timbiai.com</a>
-                        </div>
-                    </aside>
-                </div>
-            </div>
-        </section>
     </main>
 
-    <!-- ══════════ FOOTER ══════════ -->
     <footer class="footer">
         <div class="wrap">
             <p class="footer-claim"><span data-i18n="hero_h1a">You imagine it.</span> <span class="gold-text" data-i18n="hero_h1b">We make it happen.</span></p>
         </div>
         <div class="wrap footer-grid">
             <div class="footer-id">
-                <a href="#home" class="logo">
+                <a href="/" class="logo">
                     <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#t-mark"/></svg>
                     <span class="logo-text">TIMBI <span>AI</span></span>
                 </a>
@@ -649,30 +215,30 @@
             </div>
             <nav class="footer-col" aria-labelledby="fNav">
                 <h2 id="fNav" data-i18n="footer_nav">Navigate</h2>
-                <a href="#services" data-i18n="nav_services">Services</a>
-                <a href="#work" data-i18n="nav_work">Work</a>
-                <a href="#labs" data-i18n="nav_labs">Labs</a>
-                <a href="#packages" data-i18n="nav_packages">Packages</a>
-                <a href="#contact" data-i18n="nav_contact">Start a project</a>
+                <a href="/services/" data-i18n="nav_services">Services</a>
+                <a href="/work/" data-i18n="nav_work">Work</a>
+                <a href="/labs/" data-i18n="nav_labs">Labs</a>
+                <a href="/packages/" data-i18n="nav_packages">Packages</a>
+                <a href="/consultation/" data-i18n="nav_contact">Start a project</a>
             </nav>
             <nav class="footer-col" aria-labelledby="fTr" lang="tr">
                 <h2 id="fTr">Türkçe</h2>
-                <a href="tr/" hreflang="tr">Web tasarım İstanbul</a>
-                <a href="tr/otel-web-sitesi/" hreflang="tr">Otel web sitesi</a>
-                <a href="tr/restoran-kafe-web-sitesi/" hreflang="tr">Restoran web sitesi</a>
-                <a href="tr/kuafor-guzellik-salonu-web-sitesi/" hreflang="tr">Kuaför web sitesi</a>
-                <a href="tr/web-sitesi-fiyatlari/" hreflang="tr">Web sitesi fiyatları</a>
-                <a href="tr/whatsapp-otomasyonu/" hreflang="tr">WhatsApp otomasyonu</a>
+                <a href="/tr/" hreflang="tr">Web tasarım İstanbul</a>
+                <a href="/tr/otel-web-sitesi/" hreflang="tr">Otel web sitesi</a>
+                <a href="/tr/restoran-kafe-web-sitesi/" hreflang="tr">Restoran web sitesi</a>
+                <a href="/tr/kuafor-guzellik-salonu-web-sitesi/" hreflang="tr">Kuaför web sitesi</a>
+                <a href="/tr/web-sitesi-fiyatlari/" hreflang="tr">Web sitesi fiyatları</a>
+                <a href="/tr/whatsapp-otomasyonu/" hreflang="tr">WhatsApp otomasyonu</a>
             </nav>
             <nav class="footer-col footer-legal" aria-labelledby="fLegal" lang="tr">
                 <h2 id="fLegal" data-i18n="footer_legal">Legal</h2>
-                <a href="tr/gizlilik-politikasi/" hreflang="tr">Gizlilik ve KVKK</a>
-                <a href="tr/iptal-ve-iade-kosullari/" hreflang="tr">İptal ve iade</a>
-                <a href="tr/mesafeli-hizmet-sozlesmesi/" hreflang="tr">Mesafeli hizmet sözleşmesi</a>
+                <a href="/tr/gizlilik-politikasi/" hreflang="tr">Gizlilik ve KVKK</a>
+                <a href="/tr/iptal-ve-iade-kosullari/" hreflang="tr">İptal ve iade</a>
+                <a href="/tr/mesafeli-hizmet-sozlesmesi/" hreflang="tr">Mesafeli hizmet sözleşmesi</a>
             </nav>
         </div>
         <div class="wrap footer-base">
-            <p>© <span id="year">2026</span> TIMBI AI · Kağıthane, İstanbul</p>
+            <p>© <span id="year">2026</span> TIMBI AI · İstanbul</p>
             <p><a href="https://wa.me/905824136940" target="_blank" rel="noopener" data-wa="quick">+90 582 413 69 40</a> · <a href="mailto:contact@timbiai.com">contact@timbiai.com</a></p>
         </div>
     </footer>
@@ -702,7 +268,7 @@
         <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.43 9.43 0 1 1 7.99 4.42zm8.02-17.45A11.32 11.32 0 0 0 12.05.72 11.34 11.34 0 0 0 2.24 17.73L.63 23.6l6.01-1.58a11.33 11.33 0 0 0 5.41 1.38h.01A11.34 11.34 0 0 0 20.07 4.05z"/></symbol>
     </svg>
 
-    <script src="i18n.js"></script>
-    <script type="module" src="js/main.js"></script>
+    <script src="/i18n.js"></script>
+    <script type="module" src="/js/main.js"></script>
 </body>
 </html>

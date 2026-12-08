@@ -292,11 +292,11 @@ ul, ol { list-style: none; }
 @media (max-width: 1020px) {
   .nav-links {
     position: fixed; inset: 0; z-index: -1; flex-direction: column; justify-content: center; align-items: flex-start; gap: 6px;
-    padding: 0 var(--gutter); background: rgba(8, 8, 8, .97); backdrop-filter: blur(20px);
+    padding: 0 var(--gutter); background: var(--obsidian);
     opacity: 0; visibility: hidden; transition: opacity .5s var(--ease), visibility .5s;
   }
   .nav-links.active { opacity: 1; visibility: visible; }
-  .nav-links a { font: 400 clamp(2.4rem, 9vw, 3.6rem)/1.15 var(--serif); color: var(--ink); }
+  .nav-links a { font: 400 clamp(1.7rem, 6.4vw, 2.3rem)/1.2 var(--serif); color: var(--ink); padding: 8px 0; }
   .nav-links a::after { display: none; }
   .nav-links .nav-links-cta { display: block; color: var(--gold); font-style: italic; }
   .menu-toggle { display: block; }

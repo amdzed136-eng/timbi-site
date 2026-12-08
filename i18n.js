@@ -14,10 +14,13 @@ const translations = {
 
   /* ─── ENGLISH ─── */
   en: {
-    skip:'Skip to content', lang_label:'Change language', menu_label:'Open menu', scroll_cue:'Scroll to services',
+    skip:'Skip to content', lang_label:'Change language', menu_label:'Open menu', scroll_cue:'Explore our world',
     nav_services:'Services', nav_work:'Work', nav_labs:'Labs', nav_packages:'Packages', nav_contact:'Start a project',
+    cat_eyebrow:'Explore our world', cat_h2:'Five worlds. Choose where to begin.',
+    w1_t:'What We Make', w2_t:'Selected Work', w3_t:'TIMBI Labs', w4_t:'Packages', w5_t:'Private Consultation',
+    back_showroom:'Back to the showroom', next_world:'Next world',
 
-    hero_eyebrow:'Creative technology studio · Istanbul',
+    hero_eyebrow:'Creative technology studio',
     hero_h1a:'You imagine it.', hero_h1b:'We make it happen.',
     hero_sub:'Your vision, transformed into extraordinary digital experiences.',
     hero_cta:'Start Your Project', hero_cta2:'Explore Our Work',
@@ -122,10 +125,13 @@ const translations = {
 
   /* ─── FRANÇAIS ─── */
   fr: {
-    skip:'Aller au contenu', lang_label:'Changer de langue', menu_label:'Ouvrir le menu', scroll_cue:'Descendre vers les services',
+    skip:'Aller au contenu', lang_label:'Changer de langue', menu_label:'Ouvrir le menu', scroll_cue:'Explorer notre univers',
     nav_services:'Services', nav_work:'Projets', nav_labs:'Labs', nav_packages:'Offres', nav_contact:'Démarrer un projet',
+    cat_eyebrow:'Explorez notre univers', cat_h2:'Cinq univers. Choisissez par où commencer.',
+    w1_t:'Ce que nous créons', w2_t:'Projets choisis', w3_t:'TIMBI Labs', w4_t:'Offres', w5_t:'Consultation privée',
+    back_showroom:'Retour au showroom', next_world:'Univers suivant',
 
-    hero_eyebrow:'Studio de création technologique · Istanbul',
+    hero_eyebrow:'Studio de création technologique',
     hero_h1a:'Vous l\'imaginez.', hero_h1b:'Nous le réalisons.',
     hero_sub:'Votre vision, transformée en expériences digitales extraordinaires.',
     hero_cta:'Démarrer votre projet', hero_cta2:'Découvrir nos réalisations',
@@ -230,10 +236,13 @@ const translations = {
 
   /* ─── TÜRKÇE ─── */
   tr: {
-    skip:'İçeriğe geç', lang_label:'Dili değiştir', menu_label:'Menüyü aç', scroll_cue:'Hizmetlere kaydır',
+    skip:'İçeriğe geç', lang_label:'Dili değiştir', menu_label:'Menüyü aç', scroll_cue:'Dünyamızı keşfedin',
     nav_services:'Hizmetler', nav_work:'Projeler', nav_labs:'Labs', nav_packages:'Paketler', nav_contact:'Proje başlat',
+    cat_eyebrow:'Dünyamızı keşfedin', cat_h2:'Beş dünya. Nereden başlayacağınızı seçin.',
+    w1_t:'Neler Yapıyoruz', w2_t:'Seçili İşler', w3_t:'TIMBI Labs', w4_t:'Paketler', w5_t:'Özel Danışmanlık',
+    back_showroom:'Showroom’a dön', next_world:'Sonraki dünya',
 
-    hero_eyebrow:'Yaratıcı teknoloji stüdyosu · İstanbul',
+    hero_eyebrow:'Yaratıcı teknoloji stüdyosu',
     hero_h1a:'Siz hayal edin.', hero_h1b:'Biz gerçeğe dönüştürelim.',
     hero_sub:'Vizyonunuz, olağanüstü dijital deneyimlere dönüşüyor.',
     hero_cta:'Projenizi başlatın', hero_cta2:'Çalışmalarımızı keşfedin',
