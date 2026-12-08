@@ -1,4 +1,4 @@
-import{b as h,h as g,i as E}from"./chunk-3HVXFNAI.js";function b(t,e){new IntersectionObserver(([c])=>e(c.isIntersecting),{threshold:.05}).observe(t)}var F=`precision mediump float;
+import{b as h,h as g,i as E}from"./chunk-V3FSN4TB.js";function b(t,e){new IntersectionObserver(([c])=>e(c.isIntersecting),{threshold:.05}).observe(t)}var F=`precision mediump float;
 uniform vec2 r; uniform float t; uniform vec2 m;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
