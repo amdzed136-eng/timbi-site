@@ -61,6 +61,7 @@
 <body>
     <a class="skip" href="#mainContent" data-i18n="skip">Skip to content</a>
     <div class="grain" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"></div>
 
     <!-- Entrance: the T assembles, then hands over to the page (skipped on repeat visits and with reduced motion) -->
     <div class="intro" id="intro" aria-hidden="true">
@@ -131,8 +132,13 @@
                     <li><span class="k" data-i18n="meta_k2">First concept</span><span data-i18n="trust_2">48h after your brief</span></li>
                     <li><span class="k" data-i18n="meta_k3">Websites</span><span data-i18n="trust_3">From $200</span></li>
                 </ul>
+                <a class="explore-cue reveal-up" href="#explore">
+                    <span class="explore-line" aria-hidden="true"></span>
+                    <span class="explore-k" data-i18n="scroll_cue">Explore our world</span>
+                    <svg class="explore-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+                    <span class="explore-line" aria-hidden="true"></span>
+                </a>
             </div>
-            <a class="scroll-cue" href="#explore" data-i18n-aria="scroll_cue" aria-label="Explore our world"><span></span></a>
         </section>
 
         <!-- ══════════ THE SHOWROOM: five worlds, each one its own page ══════════ -->
@@ -146,7 +152,7 @@
                 <ul class="worlds">
                     <li class="world world-1">
                         <a class="world-link" href="/services/">
-                            <div class="world-media" style="view-transition-name: w-services"><img src="/media/showroom/what-we-make-poster.webp" width="1280" height="722" alt="" decoding="async" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true" data-src="/media/showroom/what-we-make"></video></div>
+                            <div class="world-media" style="view-transition-name: w-services"><img src="/media/showroom/what-we-make-poster.webp" width="1280" height="722" alt="" decoding="async" loading="lazy"><video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" data-src="/media/showroom/what-we-make"></video></div>
                             <span class="world-n" aria-hidden="true">01</span>
                             <h3 class="world-t" data-i18n="w1_t">What We Make</h3>
                             <span class="world-go"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -154,7 +160,7 @@
                     </li>
                     <li class="world world-2">
                         <a class="world-link" href="/work/">
-                            <div class="world-media" style="view-transition-name: w-work"><img src="/media/showroom/selected-work-poster.webp" width="1280" height="716" alt="" decoding="async" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true" data-src="/media/showroom/selected-work"></video></div>
+                            <div class="world-media" style="view-transition-name: w-work"><img src="/media/showroom/selected-work-poster.webp" width="1280" height="716" alt="" decoding="async" loading="lazy"><video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" data-src="/media/showroom/selected-work"></video></div>
                             <span class="world-n" aria-hidden="true">02</span>
                             <h3 class="world-t" data-i18n="w2_t">Selected Work</h3>
                             <span class="world-go"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -162,7 +168,7 @@
                     </li>
                     <li class="world world-3">
                         <a class="world-link" href="/labs/">
-                            <div class="world-media" style="view-transition-name: w-labs"><img src="/media/showroom/timbi-labs-poster.webp" width="1280" height="716" alt="" decoding="async" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true" data-src="/media/showroom/timbi-labs"></video></div>
+                            <div class="world-media" style="view-transition-name: w-labs"><img src="/media/showroom/timbi-labs-poster.webp" width="1280" height="716" alt="" decoding="async" loading="lazy"><video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" data-src="/media/showroom/timbi-labs"></video></div>
                             <span class="world-n" aria-hidden="true">03</span>
                             <h3 class="world-t" data-i18n="w3_t">TIMBI Labs</h3>
                             <span class="world-go"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -170,7 +176,7 @@
                     </li>
                     <li class="world world-4">
                         <a class="world-link" href="/packages/">
-                            <div class="world-media" style="view-transition-name: w-packages"><img src="/media/showroom/packages-poster.webp" width="1280" height="994" alt="" decoding="async" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true" data-src="/media/showroom/packages"></video></div>
+                            <div class="world-media" style="view-transition-name: w-packages"><img src="/media/showroom/packages-poster.webp" width="1280" height="994" alt="" decoding="async" loading="lazy"><video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" data-src="/media/showroom/packages"></video></div>
                             <span class="world-n" aria-hidden="true">04</span>
                             <h3 class="world-t" data-i18n="w4_t">Packages</h3>
                             <span class="world-go"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -178,7 +184,7 @@
                     </li>
                     <li class="world world-5">
                         <a class="world-link" href="/consultation/">
-                            <div class="world-media" style="view-transition-name: w-consultation"><img src="/media/showroom/consultation-poster.webp" width="1280" height="716" alt="" decoding="async" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true" data-src="/media/showroom/consultation"></video></div>
+                            <div class="world-media" style="view-transition-name: w-consultation"><img src="/media/showroom/consultation-poster.webp" width="1280" height="716" alt="" decoding="async" loading="lazy"><video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" data-src="/media/showroom/consultation"></video></div>
                             <span class="world-n" aria-hidden="true">05</span>
                             <h3 class="world-t" data-i18n="w5_t">Private Consultation</h3>
                             <span class="world-go"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -252,7 +258,7 @@
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <defs>
             <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#F3E6C4"/><stop offset=".35" stop-color="#C9A45C"/><stop offset=".62" stop-color="#8E6B2E"/><stop offset="1" stop-color="#E9D8AF"/>
+                <stop offset="0" stop-color="#FFD6C2"/><stop offset=".35" stop-color="#FF7A59"/><stop offset=".62" stop-color="#C24D33"/><stop offset="1" stop-color="#FFA98A"/>
             </linearGradient>
         </defs>
         <symbol id="t-crossbar-l" viewBox="0 0 100 100"><path d="M6 17h44v13H17z"/></symbol>

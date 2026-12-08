@@ -48,22 +48,42 @@
 .world-4 .world-media img { object-position: 50% 70%; }
 .world-5 .world-media img { object-position: 50% 30%; }
 
-/* Readability veil + a slow light sweep across the surface on hover */
-.world-link::before {
-  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+/* Readability veil, always on */
+.world-media::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(180deg, rgba(8, 8, 8, .45) 0%, rgba(8, 8, 8, 0) 22%, rgba(8, 8, 8, 0) 40%, rgba(8, 8, 8, .82) 100%),
               linear-gradient(90deg, rgba(8, 8, 8, .35), rgba(8, 8, 8, 0) 50%);
 }
-.world-link::after {
-  content: ''; position: absolute; inset: -20% auto -20% -40%; width: 30%; z-index: 0; pointer-events: none;
-  background: linear-gradient(100deg, transparent, rgba(243, 230, 196, .12), transparent);
-  transform: translateX(-120%) skewX(-12deg); opacity: 0;
+
+/* Luminous contour: a copper-to-peach light travels around the edge, and the edge brightens where the pointer is.
+   One masked layer, so the light hugs the radius. Runs only on hover (mouse) or on the active card (touch). */
+@property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.world-link::before {
+  content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  border-radius: inherit; padding: 1px;
+  background:
+    radial-gradient(180px circle at var(--mx, 50%) var(--my, 100%), rgba(255, 214, 194, .95), transparent 70%),
+    conic-gradient(from var(--ang), transparent 0 58%, var(--copper-deep) 66%, var(--copper) 74%, var(--peach) 84%, var(--peach-champagne) 89%, transparent 96%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity .6s var(--ease);
+  animation: contour 5s linear infinite paused;
 }
+@keyframes contour { to { --ang: 360deg; } }
+
+/* Peach spotlight that follows the pointer across the surface */
+.world-link::after {
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 40%), rgba(var(--peach-rgb), .2), rgba(194, 77, 51, .06) 40%, transparent 65%);
+  mix-blend-mode: screen; opacity: 0; transition: opacity .6s var(--ease);
+}
+.world-link.is-active::before, .world-link.is-active::after { opacity: 1; animation-play-state: running; }
+.world-link.is-active { border-color: rgba(var(--peach-rgb), .3); }
 
 .world-n, .world-t, .world-go { position: absolute; z-index: 1; }
 .world-n {
   top: clamp(18px, 2vw, 28px); left: clamp(18px, 2vw, 30px);
-  font: 500 .78rem/1 var(--sans); letter-spacing: .22em; color: var(--gold); font-variant-numeric: tabular-nums;
+  font: 500 .78rem/1 var(--sans); letter-spacing: .22em; color: var(--peach); font-variant-numeric: tabular-nums;
   text-shadow: 0 1px 12px rgba(0, 0, 0, .9);
 }
 .world-t {
@@ -78,16 +98,16 @@
   border: 1px solid var(--line-strong); background: rgba(8, 8, 8, .45); backdrop-filter: blur(8px);
   transition: border-color .4s var(--ease), background .4s var(--ease), box-shadow .4s var(--ease);
 }
-.world-go .arr { width: 20px; height: 20px; fill: none; stroke: var(--champagne); stroke-width: 1.5; transition: transform .45s var(--ease); }
+.world-go .arr { width: 20px; height: 20px; fill: none; stroke: var(--peach-champagne); stroke-width: 1.5; transition: transform .45s var(--ease); }
 
 @media (hover: hover) {
-  .world-link:hover { border-color: rgba(201, 164, 92, .55); box-shadow: 0 0 0 1px rgba(201, 164, 92, .18), 0 30px 80px -30px rgba(201, 164, 92, .28); }
+  .world-link:hover { border-color: rgba(255, 122, 89, .55); box-shadow: 0 0 0 1px rgba(255, 122, 89, .18), 0 30px 80px -30px rgba(255, 122, 89, .28); }
   .world-link:hover .world-media img, .world-link:hover .world-media video { transform: scale(1.03); }
-  .world-link:hover::after { opacity: 1; transform: translateX(560%) skewX(-12deg); transition: transform 1.4s var(--ease), opacity .2s; }
-  .world-link:hover .world-go { border-color: var(--gold); background: var(--gold); box-shadow: 0 0 24px rgba(201, 164, 92, .45); }
+  .world-link:hover::before, .world-link:hover::after { opacity: 1; animation-play-state: running; }
+  .world-link:hover .world-go { border-color: var(--peach); background: var(--peach); box-shadow: 0 0 24px rgba(255, 122, 89, .45); }
   .world-link:hover .world-go .arr { stroke: var(--obsidian); transform: translateX(3px); }
 }
-.world-link:focus-visible { outline-offset: 3px; border-color: var(--gold); }
+.world-link:focus-visible { outline-offset: 3px; border-color: var(--peach); }
 
 /* ─── World pages: cover + title ─── */
 .page-hero {
@@ -112,7 +132,7 @@
   font-size: .86rem; letter-spacing: .04em; color: var(--muted); transition: color .3s;
 }
 .back-link .arr { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; transition: transform .35s var(--ease); }
-.back-link:hover { color: var(--champagne); }
+.back-link:hover { color: var(--peach-champagne); }
 /* Over a moving cover the link sits on its own glass pill so it stays readable. */
 .page-hero .back-link {
   padding: 8px 16px 8px 12px; border-radius: 999px; color: var(--ink);
@@ -127,13 +147,13 @@
   border-top: 1px solid var(--line);
 }
 .world-next-link { display: grid; grid-template-columns: auto auto; align-items: center; column-gap: 18px; text-align: right; }
-.world-next-k { grid-column: 1; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.world-next-k { grid-column: 1; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--peach); }
 .world-next-t { grid-column: 1; font: 400 var(--t-h3)/1.05 var(--serif); }
 .world-next-link .arr {
-  grid-column: 2; grid-row: 1 / span 2; width: 26px; height: 26px; fill: none; stroke: var(--champagne); stroke-width: 1.4;
+  grid-column: 2; grid-row: 1 / span 2; width: 26px; height: 26px; fill: none; stroke: var(--peach-champagne); stroke-width: 1.4;
   transition: transform .45s var(--ease);
 }
-.world-next-link:hover .world-next-t { color: var(--champagne); }
+.world-next-link:hover .world-next-t { color: var(--peach-champagne); }
 .world-next-link:hover .arr { transform: translateX(5px); }
 
 @media (max-width: 900px) {
@@ -147,5 +167,81 @@
 
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-  .world-link, .world-media img, .world-link::after { transition: none; transform: none; }
+  .world-link, .world-media img { transition: none; transform: none; }
+}
+
+/* ══════════ Showroom 2.0 ══════════ */
+
+/* The catalogue starts sooner after the hero (about 30% less empty space). */
+.showroom { padding-top: clamp(2.5rem, 1rem + 4vw, 6rem); }
+.showroom .section-head { gap: 16px; margin-bottom: clamp(1.8rem, 3vw, 3.5rem); }
+.showroom .h2 { font-size: clamp(2.3rem, 1.2rem + 3.6vw, 5.2rem); }
+.showroom .watermark { color: var(--copper); fill: currentColor; opacity: .05; filter: none; }
+
+/* Touch: the active card shows its arrow lit, as a mouse hover would */
+.world-link.is-active .world-go { border-color: var(--peach); background: rgba(var(--peach-rgb), .9); }
+.world-link.is-active .world-go .arr { stroke: var(--obsidian); }
+
+/* Only shown when the browser refuses autoplay: a play button beside the link, never inside it */
+.world, .page-hero { position: relative; }
+.world-play {
+  position: absolute; z-index: 3; top: clamp(12px, 1.6vw, 22px); right: clamp(12px, 1.6vw, 22px);
+  width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
+  background: rgba(8, 8, 8, .55); border: 1px solid var(--line-strong); backdrop-filter: blur(8px);
+  transition: border-color .3s, background .3s, transform .3s var(--ease);
+}
+.world-play svg { width: 18px; height: 18px; fill: var(--peach-champagne); margin-left: 2px; }
+.world-play:hover, .world-play:focus-visible { border-color: var(--peach); background: rgba(var(--peach-rgb), .2); }
+.world-play:active { transform: scale(.94); }
+
+/* Hero → catalogue cue: a thin peach line, the words, a falling arrow */
+.explore-cue {
+  display: flex; align-items: center; gap: 16px; margin-top: clamp(4px, 1vh, 14px); padding: 10px 0;
+  font: 500 .72rem/1 var(--sans); letter-spacing: .32em; text-transform: uppercase; color: var(--peach-champagne);
+  transition: color .4s var(--ease);
+}
+.explore-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--peach-rgb), .55), transparent); position: relative; overflow: hidden; }
+.explore-line::after {
+  content: ''; position: absolute; inset: 0; width: 30%;
+  background: linear-gradient(90deg, transparent, var(--peach-champagne), transparent);
+  animation: lineRun 3.6s var(--ease-in-out) infinite;
+}
+.explore-line:last-child::after { animation-delay: 1.8s; }
+@keyframes lineRun { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
+.explore-arr { width: 16px; height: 16px; fill: none; stroke: var(--peach); stroke-width: 1.6; animation: fall 2.4s var(--ease) infinite; }
+@keyframes fall { 0% { transform: translateY(-5px); opacity: 0; } 35% { opacity: 1; } 100% { transform: translateY(6px); opacity: 0; } }
+.explore-cue:hover { color: var(--ivory); }
+.explore-cue:hover .explore-arr { animation-duration: 1.2s; }
+
+/* Reading progress: a hairline at the very top, driven by the scroll itself (no script) */
+.scroll-progress {
+  position: fixed; inset: 0 0 auto; height: 2px; z-index: 95; pointer-events: none;
+  background: linear-gradient(90deg, var(--copper-deep), var(--copper), var(--peach), var(--peach-champagne));
+  box-shadow: 0 0 10px rgba(var(--peach-rgb), .6);
+  transform-origin: 0 50%; transform: scaleX(0);
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress { animation: progress linear both; animation-timeline: scroll(root); }
+}
+@keyframes progress { to { transform: scaleX(1); } }
+
+/* Page transitions: the old page dims, the new one rises in through a warm light. Cards keep their own morph. */
+::view-transition-old(root) { animation: vtOut .35s var(--ease) both; }
+::view-transition-new(root) { animation: vtIn .6s var(--ease) both; }
+@keyframes vtOut { to { opacity: 0; filter: brightness(.6); } }
+@keyframes vtIn { from { opacity: 0; transform: translateY(14px); filter: brightness(1.35) sepia(.25); } }
+
+/* A fine glowing seam between the last section and the footer */
+.footer::before {
+  content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(var(--peach-rgb), .7), transparent);
+}
+
+@media (max-width: 900px) {
+  .explore-cue { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .world-link::before { animation: none; }
+  .explore-line::after, .explore-arr { animation: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }

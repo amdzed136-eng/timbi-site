@@ -14,7 +14,7 @@ const translations = {
 
   /* ─── ENGLISH ─── */
   en: {
-    skip:'Skip to content', lang_label:'Change language', menu_label:'Open menu', scroll_cue:'Explore our world',
+    skip:'Skip to content', lang_label:'Change language', menu_label:'Open menu', scroll_cue:'Explore our world', play_video:'Play the video',
     nav_services:'Services', nav_work:'Work', nav_labs:'Labs', nav_packages:'Packages', nav_contact:'Start a project',
     cat_eyebrow:'Explore our world', cat_h2:'Five worlds. Choose where to begin.',
     w1_t:'What We Make', w2_t:'Selected Work', w3_t:'TIMBI Labs', w4_t:'Packages', w5_t:'Private Consultation',
@@ -125,7 +125,7 @@ const translations = {
 
   /* ─── FRANÇAIS ─── */
   fr: {
-    skip:'Aller au contenu', lang_label:'Changer de langue', menu_label:'Ouvrir le menu', scroll_cue:'Explorer notre univers',
+    skip:'Aller au contenu', lang_label:'Changer de langue', menu_label:'Ouvrir le menu', scroll_cue:'Explorer notre univers', play_video:'Lire la vidéo',
     nav_services:'Services', nav_work:'Projets', nav_labs:'Labs', nav_packages:'Offres', nav_contact:'Démarrer un projet',
     cat_eyebrow:'Explorez notre univers', cat_h2:'Cinq univers. Choisissez par où commencer.',
     w1_t:'Ce que nous créons', w2_t:'Projets choisis', w3_t:'TIMBI Labs', w4_t:'Offres', w5_t:'Consultation privée',
@@ -236,7 +236,7 @@ const translations = {
 
   /* ─── TÜRKÇE ─── */
   tr: {
-    skip:'İçeriğe geç', lang_label:'Dili değiştir', menu_label:'Menüyü aç', scroll_cue:'Dünyamızı keşfedin',
+    skip:'İçeriğe geç', lang_label:'Dili değiştir', menu_label:'Menüyü aç', scroll_cue:'Dünyamızı keşfedin', play_video:'Videoyu oynat',
     nav_services:'Hizmetler', nav_work:'Projeler', nav_labs:'Labs', nav_packages:'Paketler', nav_contact:'Proje başlat',
     cat_eyebrow:'Dünyamızı keşfedin', cat_h2:'Beş dünya. Nereden başlayacağınızı seçin.',
     w1_t:'Neler Yapıyoruz', w2_t:'Seçili İşler', w3_t:'TIMBI Labs', w4_t:'Paketler', w5_t:'Özel Danışmanlık',
