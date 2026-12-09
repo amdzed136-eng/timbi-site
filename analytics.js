@@ -5,7 +5,7 @@
    Events: whatsapp_click, email_click, select_package, consultation_start, generate_lead (brief sent from the
    consultation), portfolio_open. Owner: paste the GA4 measurement ID (G-XXXXXXX) here once the property exists. */
 (function () {
-  var GA4_ID = '';
+  var GA4_ID = 'G-04GD9NDLPW';
   var KEY = 'timbi_consent';
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
