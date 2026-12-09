@@ -364,6 +364,9 @@ function store(key, value) {
 let currentLang = DEFAULT_LANG;
 
 function detectLang() {
+  // A static language URL (/fr/..., /tr/...) always wins, so crawlers and visitors see the language of the address.
+  const fromPath = (location.pathname.match(/^\/(fr|tr)\//) || [])[1];
+  if (fromPath) return fromPath;
   const fromUrl = new URLSearchParams(location.search).get('lang');
   if (fromUrl && SUPPORTED.includes(fromUrl)) return fromUrl;
   const saved = store(STORAGE_KEY);
@@ -434,6 +437,14 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.lang-option').forEach(btn => {
     btn.addEventListener('click', e => {
       e.stopPropagation();
+      // Go to the static URL of that language when the page has one (the Turkish home /tr/ is a separate
+      // landing page, so on the home page Turkish is still switched in place).
+      const alt = document.querySelector(`link[rel="alternate"][hreflang="${btn.dataset.lang}"]`);
+      if (alt && new URL(alt.href).pathname !== '/tr/' && new URL(alt.href).pathname !== location.pathname) {
+        store(STORAGE_KEY, btn.dataset.lang);
+        location.href = new URL(alt.href).pathname + location.search;
+        return;
+      }
       applyTranslations(btn.dataset.lang);
       store(STORAGE_KEY, btn.dataset.lang);
       close();

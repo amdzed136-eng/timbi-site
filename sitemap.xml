@@ -1,78 +1,215 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://timbiai.com/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>1.0</priority>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://timbiai.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://timbiai.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://timbiai.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timbiai.com/"/>
   </url>
   <url>
-    <loc>https://timbiai.com/services/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://timbiai.com/work/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://timbiai.com/labs/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://timbiai.com/packages/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://timbiai.com/consultation/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <priority>0.9</priority>
+    <loc>https://timbiai.com/fr/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://timbiai.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://timbiai.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://timbiai.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timbiai.com/"/>
   </url>
   <url>
     <loc>https://timbiai.com/tr/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.9</priority>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://timbiai.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://timbiai.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://timbiai.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timbiai.com/"/>
+  </url>
+  <url>
+    <loc>https://timbiai.com/services/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://timbiai.com/services/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://timbiai.com/fr/services/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://timbiai.com/tr/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timbiai.com/services/"/>
+  </url>
+  <url>
+    <loc>https://timbiai.com/fr/services/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://timbiai.com/services/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://timbiai.com/fr/services/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://timbiai.com/tr/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timbiai.com/services/"/>
+  </url>
+  <url>
+    <loc>https://timbiai.com/tr/services/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://timbiai.com/services/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://timbiai.com/fr/services/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://timbiai.com/tr/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timbiai.com/services/"/>
+  </url>
+  <url>
+    <loc>https://timbiai.com/work/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://timbiai.com/work/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://timbiai.com/fr/work/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://timbiai.com/tr/work/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timbiai.com/work/"/>
+  </url>
+  <url>
+    <loc>https://timbiai.com/fr/work/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://timbiai.com/work/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://timbiai.com/fr/work/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://timbiai.com/tr/work/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timbiai.com/work/"/>
+  </url>
+  <url>
+    <loc>https://timbiai.com/tr/work/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://timbiai.com/work/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://timbiai.com/fr/work/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://timbiai.com/tr/work/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timbiai.com/work/"/>
+  </url>
+  <url>
+    <loc>https://timbiai.com/labs/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://timbiai.com/labs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://timbiai.com/fr/labs/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://timbiai.com/tr/labs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timbiai.com/labs/"/>
+  </url>
+  <url>
+    <loc>https://timbiai.com/fr/labs/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://timbiai.com/labs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://timbiai.com/fr/labs/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://timbiai.com/tr/labs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timbiai.com/labs/"/>
+  </url>
+  <url>
+    <loc>https://timbiai.com/tr/labs/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://timbiai.com/labs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://timbiai.com/fr/labs/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://timbiai.com/tr/labs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timbiai.com/labs/"/>
+  </url>
+  <url>
+    <loc>https://timbiai.com/packages/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://timbiai.com/packages/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://timbiai.com/fr/packages/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://timbiai.com/tr/packages/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timbiai.com/packages/"/>
+  </url>
+  <url>
+    <loc>https://timbiai.com/fr/packages/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://timbiai.com/packages/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://timbiai.com/fr/packages/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://timbiai.com/tr/packages/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timbiai.com/packages/"/>
+  </url>
+  <url>
+    <loc>https://timbiai.com/tr/packages/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://timbiai.com/packages/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://timbiai.com/fr/packages/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://timbiai.com/tr/packages/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timbiai.com/packages/"/>
+  </url>
+  <url>
+    <loc>https://timbiai.com/consultation/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://timbiai.com/consultation/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://timbiai.com/fr/consultation/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://timbiai.com/tr/consultation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timbiai.com/consultation/"/>
+  </url>
+  <url>
+    <loc>https://timbiai.com/fr/consultation/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://timbiai.com/consultation/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://timbiai.com/fr/consultation/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://timbiai.com/tr/consultation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timbiai.com/consultation/"/>
+  </url>
+  <url>
+    <loc>https://timbiai.com/tr/consultation/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://timbiai.com/consultation/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://timbiai.com/fr/consultation/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://timbiai.com/tr/consultation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timbiai.com/consultation/"/>
   </url>
   <url>
     <loc>https://timbiai.com/tr/otel-web-sitesi/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://timbiai.com/tr/restoran-kafe-web-sitesi/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://timbiai.com/tr/kuafor-guzellik-salonu-web-sitesi/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://timbiai.com/tr/web-sitesi-fiyatlari/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://timbiai.com/tr/whatsapp-otomasyonu/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://timbiai.com/tr/kurumsal-web-sitesi/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://timbiai.com/tr/e-ticaret-sitesi/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://timbiai.com/tr/mobil-uygulama-gelistirme/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://timbiai.com/tr/logo-marka-kimligi-tasarimi/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://timbiai.com/tr/yapay-zeka-otomasyonu/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://timbiai.com/tr/klinik-web-sitesi/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://timbiai.com/tr/emlak-web-sitesi/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://timbiai.com/tr/magaza-perakende-web-sitesi/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://timbiai.com/tr/profesyonel-hizmet-web-sitesi/</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://timbiai.com/tr/gizlilik-politikasi/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.3</priority>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://timbiai.com/tr/iptal-ve-iade-kosullari/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.3</priority>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://timbiai.com/tr/mesafeli-hizmet-sozlesmesi/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.3</priority>
+    <lastmod>2026-12-09</lastmod>
   </url>
 </urlset>
